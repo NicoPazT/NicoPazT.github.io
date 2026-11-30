@@ -9,7 +9,6 @@ import Projects from "./Projects.astro";
 import Publications from "./Publications.astro";
 import Skills from "./Skills.astro";
 import Education from "./Education.astro";
-import Languages from "./Languages.astro";
 import Contact from "./Contact.astro";
 import Footer from "./Footer.astro";
 import CopyScript from "./CopyScript.astro";
@@ -32,9 +31,8 @@ const { lang } = Astro.props;
     <Publications lang={lang} />
     <Skills lang={lang} />
     <Education lang={lang} />
-    <Languages lang={lang} />
     <Contact lang={lang} />
   </main>
-  <Footer lang={lang} />
+  <Footer />
   <CopyScript />
 </Layout>

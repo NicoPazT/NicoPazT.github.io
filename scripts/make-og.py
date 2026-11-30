@@ -16,7 +16,7 @@ OCHRE = (230, 189, 106)
 
 HEAD = {
     "es": ["Ingeniero de Software", "Ingeniero Civil Informático", "Magíster en Ciencias de la Ingeniería Informática"],
-    "en": ["Software Engineer", "Computer Science Engineer", "M.Sc. in Engineering Sciences (Computer Science)"],
+    "en": ["Software Engineer", "Computer Science Engineer", "M.Sc. in Engineering Sciences"],
 }
 
 

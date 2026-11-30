@@ -29,7 +29,9 @@ const p = entry.data;
           <li class="text-lg font-semibold text-slate-8 sm:text-xl">{h}</li>
         ))}
       </ul>
+      <p class="mt-5 text-slate-6">{p.current[lang]}</p>
       <p class="measure mt-6 text-lg text-slate-7">{p.intro[lang]}</p>
+      <p class="mt-4 text-[0.9375rem] text-slate-6">{p.spokenLanguages[lang]}</p>
       <div class="mt-8 flex flex-wrap items-center gap-3">
         <a
           href={p.cv[lang]}

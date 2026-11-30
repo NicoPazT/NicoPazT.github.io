@@ -94,22 +94,10 @@ const posts = await Promise.all(
 
         <p class="px-4 pt-4 text-slate-7 sm:px-5">{data.post[lang]}</p>
 
-        <div class="mx-4 mt-4 border-t border-slate-3 pt-4 sm:mx-5">
-          <h3 id={`pub-${id}`} class="text-lg leading-snug font-bold" lang="en">
-            {data.title}
-          </h3>
-          <p class="mt-2 text-[0.9375rem] text-slate-6">{data.event[lang]}</p>
-          <p class="mt-1 text-[0.9375rem] text-slate-6">{data.venue[lang]}</p>
-          <p class="mt-2 text-[0.9375rem] text-slate-7">
-            <span class="sr-only">{t("pub.authors")}: </span>
-            {data.authors.map((a, i) => (
-              <>
-                {a === data.me ? <strong class="font-semibold text-ochre">{a}</strong> : a}
-                {i < data.authors.length - 1 ? ", " : ""}
-              </>
-            ))}
-          </p>
-        </div>
+        <h3 id={`pub-${id}`} class="sr-only" lang="en">
+          {data.title}
+        </h3>
+        <p class="px-4 pt-3 text-[0.9375rem] text-slate-6 sm:px-5">{data.publishedIn[lang]}</p>
 
         <div class="mt-4">
           <Gallery client:visible images={images} labels={galleryLabels} title={data.eventShort} />
@@ -137,7 +125,6 @@ const posts = await Promise.all(
             {t("pub.cite")}
           </button>
           <span id={`status-${id}`} role="status" class="mono-label" />
-          <span class="mono-label ml-auto hidden sm:inline">DOI {data.doi}</span>
           <!-- prettier-ignore -->
           <pre
             id={`bib-${id}`}

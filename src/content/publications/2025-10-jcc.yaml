@@ -1,7 +1,4 @@
 date: 2025-10-27
-event:
-  es: Jornadas Chilenas de Computación 2025 (JCC 2025)
-  en: Jornadas Chilenas de Computación 2025 (JCC 2025)
 eventShort: JCC 2025
 city:
   es: Valparaíso, Chile
@@ -9,24 +6,13 @@ city:
 dates:
   es: 27 al 31 de octubre de 2025
   en: October 27-31, 2025
-# BORRADOR (pendiente de aprobación): texto del post
 post:
-  es: Presenté en las Jornadas Chilenas de Computación 2025, en Valparaíso, un algoritmo evolutivo para la relocalización de contenedores con múltiples bahías. El método redujo considerablemente el tiempo de cómputo en instancias medianas y grandes, con una calidad de solución comparable a la de los métodos comparados.
-  en: At the Jornadas Chilenas de Computación 2025 in Valparaíso, I presented an evolutionary algorithm for the multi-bay container relocation problem. The method considerably reduced computation time on medium and large instances, with solution quality comparable to the benchmark methods.
+  es: "Presenté en las Jornadas Chilenas de Computación 2025, en Valparaíso, el trabajo de nuestro equipo: un algoritmo evolutivo para la relocalización de contenedores con múltiples bahías. El método redujo considerablemente el tiempo de cómputo en instancias medianas y grandes, con una calidad de solución similar a la de los métodos comparados."
+  en: "At the Jornadas Chilenas de Computación 2025 in Valparaíso, I presented our team's work: an evolutionary algorithm for container relocation with multiple bays. The method considerably reduced computation time on medium and large instances, with solution quality similar to that of the compared methods."
+publishedIn:
+  es: Publicado en IEEE (actas de SCCC 2025)
+  en: Published by IEEE (SCCC 2025 proceedings)
 title: Container Relocation using an Evolutionary Metaheuristic Algorithm
-authors:
-  [
-    Scarleth Bazaes,
-    Bastián Wohlwend,
-    Carlos Bracamonte,
-    Carlos Saavedra,
-    Nicolás Paz,
-    María Cristina Riff,
-  ]
-me: Nicolás Paz
-venue:
-  es: IEEE, actas de la 2025 44th International Conference of the Chilean Computer Science Society (SCCC 2025) · artículo en español con resumen en inglés
-  en: IEEE, proceedings of the 2025 44th International Conference of the Chilean Computer Science Society (SCCC 2025) · paper in Spanish with an English abstract
 doi: 10.1109/SCCC67219.2025.11420569
 # BibTeX tal como lo entrega https://doi.org/ (Accept: application/x-bibtex), solo con saltos de línea
 bibtex: |-

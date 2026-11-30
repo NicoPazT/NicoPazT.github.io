@@ -1,7 +1,4 @@
 date: 2025-12-03
-event:
-  es: 12th Annual Conference on Computational Science & Computational Intelligence (CSCI'25)
-  en: 12th Annual Conference on Computational Science & Computational Intelligence (CSCI'25)
 eventShort: CSCI 2025
 city:
   es: Las Vegas, EE. UU.
@@ -9,17 +6,14 @@ city:
 dates:
   es: 3 al 5 de diciembre de 2025
   en: December 3-5, 2025
-# BORRADOR (pendiente de aprobación): texto del post
 post:
-  es: Presenté en CSCI'25, en Las Vegas, nuestro trabajo sobre selección de características en problemas de alta dimensionalidad. Propusimos estrategias de inicialización para NSGA-II basadas en la prueba chi-cuadrado, que mejoraron la precisión sin aumentar de forma significativa el tiempo de cómputo.
-  en: I presented our work on feature selection for high-dimensional problems at CSCI'25 in Las Vegas. We proposed chi-square-based initialization strategies for NSGA-II that improved accuracy without a significant increase in computation time.
-# Título y autores confirmados con los metadatos del DOI
+  es: Presenté en la conferencia CSCI'25, en Las Vegas, mi trabajo de tesis sobre selección de características en problemas de alta dimensionalidad. En este se propusieron estrategias de inicialización para NSGA-II basadas en la prueba chi-cuadrado, que mejoraron la precisión sin aumentar de forma significativa el tiempo de cómputo.
+  en: At CSCI'25 in Las Vegas, I presented my thesis work on feature selection for high-dimensional problems. It proposed chi-square-based initialization strategies for NSGA-II that improved accuracy without a significant increase in computation time.
+publishedIn:
+  es: Publicado en Springer (CCIS, vol. 2968)
+  en: Published by Springer (CCIS, vol. 2968)
+# Título confirmado con los metadatos del DOI
 title: Solving Large Feature Selection Problems Using an Improved NSGA-II
-authors: [Nicolás Paz-Tralma, Bryan González-Ramírez, Elizabeth Montero]
-me: Nicolás Paz-Tralma
-venue:
-  es: Springer, Communications in Computer and Information Science (CCIS), vol. 2968 · track CSCI-RTCI
-  en: Springer, Communications in Computer and Information Science (CCIS), vol. 2968 · CSCI-RTCI track
 doi: 10.1007/978-3-032-28457-0_26
 # BibTeX tal como lo entrega https://doi.org/ (Accept: application/x-bibtex), solo con saltos de línea
 bibtex: |-

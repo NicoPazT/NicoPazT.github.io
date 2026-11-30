@@ -1,8 +1,10 @@
-# BORRADOR (pendiente de aprobación): textos redactados desde LinkedIn y el paper de CSCI 2025
 order: 1
 title:
   es: Selección de características con un NSGA-II mejorado
   en: Feature selection with an improved NSGA-II
+period:
+  es: Tesis universitaria · mar. 2024 - ene. 2026
+  en: University thesis · Mar. 2024 - Jan. 2026
 summary:
   es: Implementación de NSGA-II para el problema de selección de características, con nuevas estrategias de inicialización basadas en la prueba no paramétrica chi-cuadrado. Combina optimización multiobjetivo y aprendizaje automático; el algoritmo está escrito en C, y Python calcula los valores chi-cuadrado y evalúa los subconjuntos con k-NN.
   en: An implementation of NSGA-II for the feature selection problem, with new initialization strategies based on the non-parametric chi-square test. It combines multi-objective optimization and machine learning; the algorithm is written in C, and Python computes the chi-square values and evaluates feature subsets with k-NN.
@@ -24,5 +26,5 @@ stack:
 links:
   - label: { es: Repositorio, en: Repository }
     href: https://github.com/NicoPazT/tesis
-  - label: { es: Paper (DOI), en: Paper (DOI) }
+  - label: { es: Paper, en: Paper }
     href: https://doi.org/10.1007/978-3-032-28457-0_26

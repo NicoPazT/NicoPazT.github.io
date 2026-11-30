@@ -4,12 +4,11 @@ import AxeBuilder from "@axe-core/playwright";
 const sections = [
   "about",
   "experience",
-  "recommendation",
+  "recommendations",
   "projects",
   "publications",
   "skills",
   "education",
-  "languages",
   "contact",
 ];
 
@@ -45,6 +44,7 @@ for (const { lang, path, title, cv } of [
       await expect(page.locator("html")).toHaveAttribute("lang", lang);
       await expect(page.getByRole("heading", { level: 1 })).toHaveText("Nicolás Paz Tralma");
       for (const id of sections) await expect(page.locator(`section#${id}`)).toHaveCount(1);
+      await expect(page.locator("section#languages")).toHaveCount(0);
       await expect(page.locator("#experience-title")).toHaveText(title);
       await expect(page.locator('link[hreflang="x-default"]')).toHaveAttribute(
         "href",
@@ -216,14 +216,11 @@ test("Pareto panel shows the final state and no replay with reduced motion", asy
   await context.close();
 });
 
-test("copy buttons copy email and BibTeX", async ({ page, context, browserName }) => {
+test("Cite button copies the BibTeX", async ({ page, context, browserName }) => {
   test.skip(browserName !== "chromium", "clipboard permissions are Chromium-only");
   await context.grantPermissions(["clipboard-read", "clipboard-write"]);
   await presetLang(page, "es");
-  await page.goto("/#contact");
-  await page.getByRole("button", { name: "Copiar correo" }).click();
-  await expect(page.locator("#status-email")).toHaveText("Correo copiado");
-  expect(await page.evaluate(() => navigator.clipboard.readText())).toBe("nicopt220302@gmail.com");
+  await page.goto("/#publications");
   await page.getByRole("button", { name: "Citar" }).first().click();
   const bib = await page.evaluate(() => navigator.clipboard.readText());
   expect(bib).toContain("@inbook{Paz_Tralma_2026");

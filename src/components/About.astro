@@ -2,7 +2,6 @@
 import { getEntry } from "astro:content";
 import { type Lang, useTranslations } from "../i18n/ui";
 import Section from "./Section.astro";
-import { figure } from "../lib/format";
 
 interface Props {
   lang: Lang;
@@ -15,25 +14,9 @@ const p = entry.data;
 ---
 
 <Section id="about" title={t("section.about")}>
-  <div class="grid gap-12 lg:grid-cols-[minmax(0,1fr)_22rem] lg:gap-16">
-    <div class="measure space-y-5 text-lg text-slate-7">
-      {p.about[lang].map((para) => (
-        <p>{para}</p>
-      ))}
-    </div>
-    <figure class="self-start">
-      <figcaption class="mb-3 font-semibold text-slate-8">{t("about.facts")}</figcaption>
-      <dl class="border-t border-slate-3">
-        {p.facts.map((f) => (
-          <div class="grid grid-cols-[5.5rem_1fr] items-baseline gap-4 border-b border-slate-3 py-2.5">
-            <dt class="tabular font-mono text-lg font-medium text-ochre">
-              {figure(f.value, lang)}
-            </dt>
-            <dd class="text-[0.9375rem] leading-snug text-slate-7">{f.label[lang]}</dd>
-          </div>
-        ))}
-      </dl>
-      <p class="mono-label mt-3">{t("about.factsNote")}</p>
-    </figure>
+  <div class="measure space-y-5 text-lg text-slate-7">
+    {p.about[lang].map((para) => (
+      <p>{para}</p>
+    ))}
   </div>
 </Section>

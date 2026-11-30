@@ -8,45 +8,23 @@
     en:
       - Software Engineer
       - Computer Science Engineer
-      - M.Sc. in Engineering Sciences (Computer Science)
-  # BORRADOR (pendiente de aprobación): frase de portada
+      - M.Sc. in Engineering Sciences
+  current:
+    es: "Actualmente: Software Engineer en uPlanner"
+    en: "Currently: Software Engineer at uPlanner"
   intro:
-    es: Desarrollo servicios backend con Python y PostgreSQL, e integro componentes de inteligencia artificial en aplicaciones. También investigo en optimización multiobjetivo con C/C++.
-    en: I build backend services with Python and PostgreSQL and integrate AI components into applications. I also do research in multi-objective optimization with C/C++.
+    es: Desarrollo servicios backend e integro inteligencia artificial en aplicaciones, con experiencia en investigación sobre optimización.
+    en: I build backend services and integrate artificial intelligence into applications, with research experience in optimization.
+  spokenLanguages:
+    es: Español nativo · Inglés avanzado (C1)
+    en: Native Spanish · Advanced English (C1)
   about:
-    # ES: resumen del CV en español, en primera persona
     es:
-      - Soy Ingeniero Civil Informático y Magíster en Ciencias de la Ingeniería Informática, con experiencia práctica en desarrollo de software y backend. He desarrollado servicios y APIs con Python, integrado bases de datos PostgreSQL y participado en despliegues cloud.
-      - También he integrado componentes de inteligencia artificial en aplicaciones. Complemento esta experiencia con investigación en C/C++, optimización multiobjetivo y evaluación experimental.
-    # BORRADOR (pendiente de aprobación): resumen del CV en inglés, en primera persona
+      - Soy Ingeniero de Software con experiencia en desarrollo backend, bases de datos, despliegues en la nube e integración de inteligencia artificial en aplicaciones. Complemento esa experiencia con investigación en optimización multiobjetivo y metaheurísticas, con 2 artículos presentados en 2025 y publicados por Springer e IEEE.
+      - "Me adapto con facilidad a distintos contextos: he trabajado en la industria, en investigación y en una startup universitaria. Me caracterizan la organización, el compromiso y el trabajo en equipo, y me motiva seguir aprendiendo y asumir nuevos desafíos."
     en:
-      - I am a Software Engineer with practical experience in backend and AI-enabled applications. I have developed services and APIs with Python, integrated PostgreSQL databases, and contributed to cloud deployments.
-      - I complement this with research experience in C/C++, multi-objective optimization, and experimental evaluation.
-  facts:
-    - value: "16x"
-      label:
-        es: vistas más livianas en uPlanner
-        en: smaller views at uPlanner
-    - value: "~10%"
-      label:
-        es: menos errores en la creación de vistas
-        en: fewer errors in view creation
-    - value: "~2M"
-      label:
-        es: registros en bases de datos PostgreSQL
-        en: records in PostgreSQL databases
-    - value: "98%"
-      label:
-        es: de precisión de un clasificador basado en GPT-2
-        en: accuracy of a GPT-2-based classifier
-    - value: { es: "12.600", en: "12,600" }
-      label:
-        es: variables en datasets de alta dimensionalidad
-        en: features in high-dimensional datasets
-    - value: "2"
-      label:
-        es: artículos presentados en 2025 (Springer e IEEE)
-        en: papers presented in 2025 (Springer and IEEE)
+      - I'm a Software Engineer with experience in backend development, databases, cloud deployments and integrating AI into applications. I complement this with research in multi-objective optimization and metaheuristics, with 2 papers presented in 2025 and published by Springer and IEEE.
+      - "I adapt easily to different settings: I've worked in industry, in research and at a university startup. I'm organized, committed and team-oriented, and I'm driven by continuous learning and new challenges."
   email: nicopt220302@gmail.com
   linkedin: https://www.linkedin.com/in/nicolas-paz-tralma
   github: https://github.com/NicoPazT

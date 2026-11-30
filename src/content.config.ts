@@ -61,16 +61,14 @@ const publications = defineCollection({
     z
       .object({
         date: z.coerce.date(),
-        event: locText,
         eventShort: text,
         city: locText,
         dates: locText,
         post: locText,
+        /** One line under the post, e.g. "Publicado en Springer (CCIS, vol. 2968)". */
+        publishedIn: locText,
+        /** Paper title, used as the post's accessible heading (not shown). */
         title: text,
-        authors: z.array(text).min(1),
-        /** Exact author string to highlight (the owner's name as printed). */
-        me: text,
-        venue: locText,
         doi: text,
         bibtex: text,
         photos: z.array(z.object({ src: image(), alt: locText }).strict()).min(1),
@@ -87,7 +85,8 @@ const education = defineCollection({
       institution: text,
       start: month,
       end: month,
-      detail: locText,
+      /** English may be omitted when the line only makes sense in Spanish. */
+      detail: z.object({ es: text, en: text.optional() }).strict(),
     })
     .strict(),
 });
@@ -118,11 +117,6 @@ const recommendations = defineCollection({
     .strict(),
 });
 
-const languages = defineCollection({
-  loader: file("./src/content/languages.yaml"),
-  schema: z.object({ id: text, order: z.number().int(), name: locText, level: locText }).strict(),
-});
-
 const profile = defineCollection({
   loader: file("./src/content/profile.yaml"),
   schema: z
@@ -130,9 +124,12 @@ const profile = defineCollection({
       id: text,
       name: text,
       headline: locList,
+      /** Current role, shown under the headline. */
+      current: locText,
       intro: locText,
+      /** One line with the spoken languages, shown in the hero. */
+      spokenLanguages: locText,
       about: locList,
-      facts: z.array(z.object({ value: figure, label: locText }).strict()).min(1),
       email: z.email(),
       linkedin: url,
       github: url,
@@ -149,6 +146,5 @@ export const collections = {
   education,
   skills,
   recommendations,
-  languages,
   profile,
 };

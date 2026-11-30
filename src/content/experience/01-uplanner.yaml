@@ -19,10 +19,10 @@ bullets:
   es:
     - Migré dos servicios a una aplicación interna y trabajé con bases de datos PostgreSQL de aproximadamente 2 millones de registros; organicé el código para facilitar la incorporación de nuevos servicios.
     - Desarrollé funcionalidades para automatizar la generación de archivos y reducir errores en la creación de vistas, lo que permitió disminuir aproximadamente en 10% los errores del proceso.
-    - Optimicé las consultas de las vistas para enviar solo la configuración necesaria, reduciendo su tamaño 16 veces en promedio y evitando que se bloquearan en la nube.
+    - Optimicé las consultas de las vistas para enviar solo la configuración necesaria, reduciendo su tamaño 16 veces en promedio, evitando que se bloquearan en la nube y eliminando errores de interfaz que dejaban algunas vistas inutilizables.
     - Utilicé Claude Code y MCP en el flujo diario de desarrollo para acelerar las tareas de implementación y depuración.
   en:
     - Migrated two services to an internal application and worked with PostgreSQL databases containing approximately 2 million records; organized the codebase to make it easier to add new services.
     - Developed features to automate file generation and reduce errors in view creation, decreasing process errors by approximately 10%.
-    - Optimized view queries to send only the required configuration, making them 16x smaller on average and preventing the cloud service from freezing.
+    - Optimized view queries to send only the required configuration, making them 16x smaller on average, preventing the cloud service from freezing and eliminating UI errors that made some views unusable.
     - Used Claude Code and Model Context Protocol (MCP) in the daily development workflow to speed up implementation and debugging tasks.

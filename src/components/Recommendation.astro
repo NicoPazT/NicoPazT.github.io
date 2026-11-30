@@ -11,7 +11,7 @@ const t = useTranslations(lang);
 const items = await getCollection("recommendations");
 ---
 
-<Section id="recommendation" title={t("section.recommendation")}>
+<Section id="recommendations" title={t("section.recommendations")}>
   {items.map(({ data }) => {
     const translated = data.originalLang !== lang;
     return (
