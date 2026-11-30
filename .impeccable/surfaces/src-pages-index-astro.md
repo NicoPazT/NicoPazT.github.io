@@ -13,7 +13,7 @@ Home page, one per language (`/` Spanish, `/en/` English). Visitor mode: Read. A
 
 THESIS: The page is an engineer's night lab notebook: every role, project and paper is a dated entry with its recorded result, so evidence reads before adjectives. It refuses the category default of a hero banner, skill bars and a grid of identical cards.
 
-OWN-WORLD: Deep blue-graphite ground on a numbered nine-step slate ramp (no pure black), a faint graph-paper grid only in the masthead and section openers, one ochre "recorded result" ink for figures, focus and the Pareto front. Atkinson Hyperlegible Next for reading and headings, Atkinson Hyperlegible Mono only for dates, stack and measurements. One-pixel hairline rules, small radii, dates in a left margin rail.
+OWN-WORLD: Deep blue-graphite ground on a numbered nine-step slate ramp (no pure black), a faint graph-paper grid only in the masthead and section openers, one ochre "recorded result" ink for figures, focus and the Pareto front. Atkinson Hyperlegible Next for reading and headings, Chivo Mono only for dates, stack and measurements. One-pixel hairline rules, small radii, dates in a left margin rail.
 
 STORY: The visitor learns who he is (name, three titles), sees the current role and recorded figures, follows a continuous dated timeline of experience, reads one real recommendation, then projects and conference posts, and leaves with the CV or a contact link.
 
