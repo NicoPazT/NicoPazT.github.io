@@ -69,7 +69,7 @@ const jsonLd = {
         <link rel="alternate" hreflang="x-default" href={new URL(alternates.es, site).href} />
       </>
     )}
-    <meta name="theme-color" content="#11161d" />
+    <meta name="theme-color" content="#0b1118" />
     <meta name="color-scheme" content="dark" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="sitemap" href="/sitemap-index.xml" />
@@ -98,6 +98,19 @@ const jsonLd = {
     <meta name="twitter:title" content={pageTitle} />
     <meta name="twitter:description" content={pageDescription} />
     <meta name="twitter:image" content={ogImage} />
+
+    <script is:inline>
+      /* Cross-document fade only after the ES/EN switch (flag set by Header.astro). */
+      /* eslint-disable no-var, no-empty, @typescript-eslint/no-unused-vars */
+      window.addEventListener("pagereveal", function (event) {
+        var flagged = false;
+        try {
+          flagged = sessionStorage.getItem("lang-fade") === "1";
+          sessionStorage.removeItem("lang-fade");
+        } catch (e) {}
+        if (event.viewTransition && !flagged) event.viewTransition.skipTransition();
+      });
+    </script>
 
     {!noindex && <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />}
 

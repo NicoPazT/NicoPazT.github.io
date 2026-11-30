@@ -4,6 +4,7 @@ import { getEntry } from "astro:content";
 import profilePhoto from "../assets/profile.jpg";
 import { type Lang, useTranslations } from "../i18n/ui";
 import Icon from "./Icon.astro";
+import EmailButton from "./EmailButton.astro";
 
 interface Props {
   lang: Lang;
@@ -44,6 +45,7 @@ const p = entry.data;
           {t("hero.cv")}
           <span class="sr-only">({t("hero.cvNote")})</span>
         </a>
+        <EmailButton lang={lang} email={p.email} />
         <a href={p.linkedin} class="btn" rel="me noopener" target="_blank">
           LinkedIn<span class="sr-only"> {t("external")}</span>
           <Icon name="external" />
@@ -51,10 +53,6 @@ const p = entry.data;
         <a href={p.github} class="btn" rel="me noopener" target="_blank">
           GitHub<span class="sr-only"> {t("external")}</span>
           <Icon name="external" />
-        </a>
-        <a href={`mailto:${p.email}`} class="btn">
-          <Icon name="mail" />
-          {t("contact.email")}
         </a>
       </div>
     </div>

@@ -2,6 +2,7 @@
 import { getEntry } from "astro:content";
 import { type Lang, useTranslations } from "../i18n/ui";
 import Section from "./Section.astro";
+import ParetoPanel from "./ParetoPanel";
 
 interface Props {
   lang: Lang;
@@ -11,12 +12,29 @@ const t = useTranslations(lang);
 const entry = await getEntry("profile", "main");
 if (!entry) throw new Error("Missing profile entry");
 const p = entry.data;
+
+const paretoLabels = {
+  title: t("pareto.title"),
+  x: t("pareto.x"),
+  y: t("pareto.y"),
+  min: t("pareto.min"),
+  front: t("pareto.front"),
+  label: t("pareto.label"),
+  replay: t("pareto.replay"),
+  caption: t("pareto.caption"),
+  desc: t("pareto.desc"),
+};
 ---
 
 <Section id="about" title={t("section.about")}>
-  <div class="measure space-y-5 text-lg text-slate-7">
-    {p.about[lang].map((para) => (
-      <p>{para}</p>
-    ))}
+  <div class="grid gap-10 lg:grid-cols-[minmax(0,1fr)_26rem] lg:gap-16">
+    <div class="measure space-y-5 text-lg text-slate-7">
+      {p.about[lang].map((para) => (
+        <p>{para}</p>
+      ))}
+    </div>
+    <div class="w-full max-w-xl self-start">
+      <ParetoPanel client:visible labels={paretoLabels} />
+    </div>
   </div>
 </Section>

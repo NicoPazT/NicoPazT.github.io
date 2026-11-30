@@ -1,10 +1,12 @@
 ---
 import Layout from "../layouts/Layout.astro";
+import Header from "../components/Header.astro";
 import { ui } from "../i18n/ui";
 ---
 
 <Layout lang="es" title="404 · Página no encontrada / Page not found" alternates={null} noindex>
-  <main id="main" class="grid-field flex min-h-dvh items-center">
+  <Header lang="es" minimal />
+  <main id="main" class="grid-field flex min-h-[calc(100dvh-3.5rem)] items-center">
     <div class="mx-auto grid w-full max-w-4xl gap-12 px-4 py-16 sm:px-6 md:grid-cols-2">
       <section aria-labelledby="nf-es">
         <p class="font-mono text-ochre">404</p>

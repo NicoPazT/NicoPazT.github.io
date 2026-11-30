@@ -2,7 +2,7 @@ import { useCallback, useEffect, useId, useMemo, useRef, useState } from "react"
 
 /**
  * Illustration of NSGA-II moving a population toward the Pareto front.
- * The data is synthetic and deterministic; the caption says so.
+ * The data is synthetic and deterministic; a screen-reader note says so.
  * Plays once (about 3 s) when it enters the viewport, then holds the final state.
  * With prefers-reduced-motion it renders the final state and never animates.
  */
@@ -13,7 +13,8 @@ export interface ParetoLabels {
   y: string;
   min: string;
   front: string;
-  generation: string;
+  /** Visible header, e.g. "NSGA-II · Ilustración". */
+  label: string;
   replay: string;
   caption: string;
   desc: string;
@@ -23,7 +24,6 @@ const W = 360;
 const H = 256;
 const PLOT = { left: 44, right: 344, top: 20, bottom: 200 };
 const DURATION = 3000;
-const GENERATIONS = 50;
 
 interface Point {
   x0: number;
@@ -139,20 +139,39 @@ export default function ParetoPanel({ labels }: { labels: ParetoLabels }) {
     };
   }, [play]);
 
-  const generation = Math.round(progress * GENERATIONS);
   const lineProgress = Math.max(0, Math.min(1, (progress - 0.62) / 0.3));
   const annotationOpacity = Math.max(0, Math.min(1, (progress - 0.85) / 0.15));
   const anchor = points.filter((p) => p.front).sort((a, b) => a.x1 - b.x1)[3];
 
   return (
     <figure ref={figureRef} className="rounded-md border border-slate-3 bg-slate-1 p-4 sm:p-5">
-      <div className="mb-2 flex items-center justify-between gap-3">
+      <div className="mb-2 flex min-h-8 items-center justify-between gap-3">
         <span className="font-mono text-[0.8125rem] text-slate-6" aria-hidden="true">
-          NSGA-II
+          {labels.label}
         </span>
-        <span className="tabular font-mono text-[0.8125rem] text-slate-6" aria-hidden="true">
-          {labels.generation} {String(generation).padStart(2, "0")}/{GENERATIONS}
-        </span>
+        {!reduced && (
+          <button
+            type="button"
+            onClick={play}
+            aria-label={labels.replay}
+            title={labels.replay}
+            className="-mr-1.5 flex size-8 items-center justify-center rounded-sm text-slate-6 transition-[color,background-color] hover:bg-slate-2 hover:text-slate-8"
+          >
+            <svg
+              width="18"
+              height="18"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="1.5"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              aria-hidden="true"
+            >
+              <path d="M4.5 12a7.5 7.5 0 1 0 2.2-5.3M4.5 4.5v4h4" />
+            </svg>
+          </button>
+        )}
       </div>
       <svg
         viewBox={`0 0 ${W} ${H}`}
@@ -195,7 +214,7 @@ export default function ParetoPanel({ labels }: { labels: ParetoLabels }) {
           x={(PLOT.left + PLOT.right) / 2}
           y={PLOT.bottom + 24}
           textAnchor="middle"
-          className="fill-slate-7 text-[15px]"
+          className="fill-slate-7 text-[17px]"
         >
           {labels.x}
         </text>
@@ -203,14 +222,14 @@ export default function ParetoPanel({ labels }: { labels: ParetoLabels }) {
           x={(PLOT.left + PLOT.right) / 2}
           y={PLOT.bottom + 43}
           textAnchor="middle"
-          className="fill-slate-6 font-mono text-[13px]"
+          className="fill-slate-6 font-mono text-[15px]"
         >
           ← {labels.min}
         </text>
         <text
           transform={`translate(${PLOT.left - 16} ${(PLOT.top + PLOT.bottom) / 2}) rotate(-90)`}
           textAnchor="middle"
-          className="fill-slate-7 text-[14px]"
+          className="fill-slate-7 text-[16px]"
         >
           {labels.y}
         </text>
@@ -260,34 +279,14 @@ export default function ParetoPanel({ labels }: { labels: ParetoLabels }) {
             <text
               x={sx(anchor.x1) + 56}
               y={sy(anchor.y1) - 55}
-              className="fill-ochre font-mono text-[14px]"
+              className="fill-ochre font-mono text-[16px]"
             >
               {labels.front}
             </text>
           </g>
         )}
       </svg>
-      <figcaption className="mt-3 flex flex-wrap items-center justify-between gap-3">
-        <span className="text-[0.875rem] leading-snug text-slate-6">{labels.caption}</span>
-        {!reduced && (
-          <button type="button" onClick={play} className="btn btn-sm">
-            <svg
-              width="16"
-              height="16"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="1.5"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-              aria-hidden="true"
-            >
-              <path d="M4.5 12a7.5 7.5 0 1 0 2.2-5.3M4.5 4.5v4h4" />
-            </svg>
-            {labels.replay}
-          </button>
-        )}
-      </figcaption>
+      <figcaption className="sr-only">{labels.caption}</figcaption>
     </figure>
   );
 }

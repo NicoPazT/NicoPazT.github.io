@@ -67,11 +67,16 @@ const posts = await Promise.all(
     {t("pub.orcid")}
     <span class="sr-only"> {t("external")}</span>
   </a>
-  <div class="space-y-12">
+  <div
+    class="pub-track -mx-1 flex snap-x snap-mandatory gap-6 overflow-x-auto px-1 py-1"
+    data-pub-track
+    data-of={t("gallery.of")}
+  >
     {posts.map(({ data, id, images }) => (
       <article
         aria-labelledby={`pub-${id}`}
-        class="mx-auto max-w-[44rem] rounded-md border border-slate-3 bg-slate-1"
+        class="relative flex shrink-0 basis-full snap-start flex-col rounded-md border border-slate-3 bg-slate-1 md:basis-[calc((100%-1.5rem)/2)]"
+        data-pub
       >
         <header class="flex items-center gap-3 px-4 pt-4 sm:px-5 sm:pt-5">
           <img
@@ -92,14 +97,13 @@ const posts = await Promise.all(
           </div>
         </header>
 
-        <p class="px-4 pt-4 text-slate-7 sm:px-5">{data.post[lang]}</p>
-
         <h3 id={`pub-${id}`} class="sr-only" lang="en">
           {data.title}
         </h3>
+        <p class="px-4 pt-4 text-slate-7 sm:px-5">{data.post[lang]}</p>
         <p class="px-4 pt-3 text-[0.9375rem] text-slate-6 sm:px-5">{data.publishedIn[lang]}</p>
 
-        <div class="mt-4">
+        <div class="mt-auto pt-4">
           <Gallery client:visible images={images} labels={galleryLabels} title={data.eventShort} />
         </div>
 
@@ -136,4 +140,80 @@ const posts = await Promise.all(
       </article>
     ))}
   </div>
+  <div class="mt-4 flex items-center justify-end gap-2" data-pub-nav hidden>
+    <span class="mono-label tabular mr-2" data-pub-position aria-live="polite"></span>
+    <button type="button" class="btn btn-sm" data-pub-step="-1" aria-label={t("pub.prev")}>
+      <Icon name="arrowLeft" size={18} />
+    </button>
+    <button type="button" class="btn btn-sm" data-pub-step="1" aria-label={t("pub.next")}>
+      <Icon name="arrowRight" size={18} />
+    </button>
+  </div>
 </Section>
+
+<style>
+  .pub-track {
+    scrollbar-width: none;
+  }
+  .pub-track::-webkit-scrollbar {
+    display: none;
+  }
+  [data-pub-step][aria-disabled="true"] {
+    opacity: 0.4;
+    cursor: default;
+  }
+</style>
+
+<script>
+  // Posts sit side by side; when they do not all fit (phones, or more than two
+  // posts), prev/next buttons move one post at a time and a counter shows the
+  // position. Buttons use aria-disabled (not disabled) so keyboard focus stays
+  // on them at the ends. No smooth scroll with reduced motion. Without
+  // JavaScript the row still scrolls and snaps.
+  document.querySelectorAll<HTMLElement>("[data-pub-track]").forEach((track) => {
+    const nav = track.nextElementSibling as HTMLElement | null;
+    if (!nav?.hasAttribute("data-pub-nav")) return;
+    const buttons = Array.from(nav.querySelectorAll<HTMLButtonElement>("[data-pub-step]"));
+    const position = nav.querySelector<HTMLElement>("[data-pub-position]");
+    const cards = Array.from(track.querySelectorAll<HTMLElement>("[data-pub]"));
+    const of = track.dataset.of ?? "/";
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const step = () => {
+      const gap = parseFloat(getComputedStyle(track).columnGap) || 0;
+      return (cards[0]?.offsetWidth ?? track.clientWidth) + gap;
+    };
+
+    const update = () => {
+      const overflow = track.scrollWidth > track.clientWidth + 1;
+      nav.hidden = !overflow;
+      const max = track.scrollWidth - track.clientWidth;
+      for (const b of buttons) {
+        const dir = Number(b.dataset.pubStep);
+        // A few px of tolerance: snapping on high-density screens can stop just short.
+        const atEnd = dir < 0 ? track.scrollLeft <= 4 : track.scrollLeft >= max - 4;
+        b.setAttribute("aria-disabled", String(atEnd));
+      }
+      if (position) {
+        const visible = Math.max(1, Math.round(track.clientWidth / step()));
+        const first = Math.min(cards.length - 1, Math.round(track.scrollLeft / step()));
+        const last = Math.min(cards.length, first + visible);
+        const shown = visible > 1 ? `${first + 1}-${last}` : `${first + 1}`;
+        position.textContent = `${shown} ${of} ${cards.length}`;
+      }
+    };
+
+    for (const b of buttons) {
+      b.addEventListener("click", () => {
+        if (b.getAttribute("aria-disabled") === "true") return;
+        const behavior = reduced.matches ? "auto" : "smooth";
+        track.scrollBy({ left: Number(b.dataset.pubStep) * step(), behavior });
+        // Bring the top of the lane back into view if the post header scrolled away.
+        if (track.getBoundingClientRect().top < 0)
+          track.scrollIntoView({ block: "start", behavior });
+      });
+    }
+    track.addEventListener("scroll", update, { passive: true });
+    new ResizeObserver(update).observe(track);
+    update();
+  });
+</script>

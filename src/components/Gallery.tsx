@@ -67,8 +67,9 @@ function Photo({
 
 /**
  * Photo carousel for a publication post plus a keyboard-accessible lightbox
- * (native <dialog>: focus is trapped and Esc closes it). Images use object-fit: contain,
- * so portrait and landscape photos are never cropped or distorted.
+ * (native <dialog>: focus is trapped and Esc closes it). Every post uses the same 4:3
+ * frame and object-fit: contain, so portrait and landscape photos are never cropped or distorted.
+ * Photos change only with the arrows or dots (no swipe).
  */
 export default function Gallery({
   images,
@@ -85,7 +86,6 @@ export default function Gallery({
   const uid = useId();
   const count = images.length;
   const current = images[index];
-  const portrait = images.every((img) => img.height > img.width);
 
   const go = useCallback((delta: number) => setIndex((i) => (i + delta + count) % count), [count]);
 
@@ -122,9 +122,7 @@ export default function Gallery({
       onKeyDown={onKey}
       className="gallery"
     >
-      <div
-        className={`relative flex items-center justify-center bg-slate-0 ${portrait ? "aspect-[4/5] sm:aspect-[4/3]" : "aspect-video"}`}
-      >
+      <div className="relative flex aspect-[4/3] items-center justify-center bg-slate-0">
         <button
           ref={openerRef}
           type="button"
@@ -134,7 +132,7 @@ export default function Gallery({
         >
           <Photo
             image={current}
-            sizes="(min-width: 720px) 704px, 100vw"
+            sizes="(min-width: 1152px) 552px, (min-width: 768px) 50vw, 100vw"
             className="h-full w-full object-contain"
           />
         </button>
@@ -169,7 +167,7 @@ export default function Gallery({
                 >
                   <span
                     aria-hidden="true"
-                    className={`block h-1.5 rounded-full transition-all ${i === index ? "w-5 bg-ochre" : "w-1.5 bg-slate-5"}`}
+                    className={`block h-1.5 rounded-full transition-colors motion-reduce:transition-none ${i === index ? "w-5 bg-ochre" : "w-1.5 bg-slate-5"}`}
                   />
                 </button>
               </li>

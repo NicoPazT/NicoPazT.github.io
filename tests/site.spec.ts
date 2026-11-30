@@ -4,11 +4,11 @@ import AxeBuilder from "@axe-core/playwright";
 const sections = [
   "about",
   "experience",
-  "recommendations",
   "projects",
   "publications",
   "skills",
   "education",
+  "recommendations",
   "contact",
 ];
 
@@ -44,6 +44,11 @@ for (const { lang, path, title, cv } of [
       await expect(page.locator("html")).toHaveAttribute("lang", lang);
       await expect(page.getByRole("heading", { level: 1 })).toHaveText("Nicolás Paz Tralma");
       for (const id of sections) await expect(page.locator(`section#${id}`)).toHaveCount(1);
+      // Sections appear in the agreed order.
+      const order = await page
+        .locator("main section[id]")
+        .evaluateAll((els) => els.map((e) => e.id));
+      expect(order).toEqual(sections);
       await expect(page.locator("section#languages")).toHaveCount(0);
       await expect(page.locator("#experience-title")).toHaveText(title);
       await expect(page.locator('link[hreflang="x-default"]')).toHaveAttribute(
@@ -102,6 +107,16 @@ test("language switch keeps the section and stores the preference", async ({ pag
   await expect(page).toHaveURL(/\/en\/#projects$/);
   await expect(page.locator("html")).toHaveAttribute("lang", "en");
   expect(await page.evaluate(() => localStorage.getItem("preferred-lang"))).toBe("en");
+  // Same section ids in both languages, including the renamed #recommendations.
+  await page.waitForLoadState("networkidle");
+  await page.evaluate(() =>
+    document.getElementById("recommendations")?.scrollIntoView({ behavior: "instant" }),
+  );
+  await page.waitForTimeout(300);
+  await page.locator("[data-lang-switch]").dispatchEvent("click");
+  await expect(page).toHaveURL(/\/#recommendations$/);
+  await expect(page.locator("html")).toHaveAttribute("lang", "es");
+  await page.goto("/en/");
   await page.locator("[data-lang-switch]").click();
   await expect(page).toHaveURL(/\/(#\w+)?$/);
   await expect(page.locator("html")).toHaveAttribute("lang", "es");
@@ -191,16 +206,58 @@ test("carousel and lightbox work with the keyboard", async ({ page }) => {
   expect(fit).toBe("contain");
 });
 
-test("Pareto panel has a replay button and an accessible description", async ({ page }) => {
+test("language selector is always ES / EN and marks the current language", async ({ page }) => {
+  for (const [path, lang] of [
+    ["/", "es"],
+    ["/en/", "en"],
+  ] as const) {
+    await presetLang(page, lang);
+    await page.goto(path);
+    const links = page.getByTestId("lang-switch").getByRole("link");
+    await expect(links).toHaveText(["ES", "EN"]);
+    const current = page.getByTestId("lang-switch").locator('[aria-current="page"]');
+    await expect(current).toHaveText(lang.toUpperCase());
+    await expect(page.locator("[data-lang-switch]")).toHaveCount(1);
+  }
+});
+
+test("top bar has no monogram and links the six agreed sections", async ({ page }) => {
   await presetLang(page, "es");
-  await page.goto("/#experience");
-  const figure = page.getByRole("img", { name: /NSGA-II/ });
+  await page.goto("/");
+  await expect(page.getByRole("banner")).not.toContainText("NPT");
+  await expect(page.getByTestId("home-link")).toHaveText("Nicolás Paz Tralma");
+  const nav = page.locator('header nav[aria-label="Secciones"]').first();
+  const hrefs = await nav.locator("a").evaluateAll((els) => els.map((e) => e.getAttribute("href")));
+  expect(hrefs).toEqual([
+    "#experience",
+    "#projects",
+    "#publications",
+    "#skills",
+    "#education",
+    "#contact",
+  ]);
+});
+
+test("Pareto panel sits in About with an icon-only replay button", async ({ page }) => {
+  await presetLang(page, "es");
+  await page.goto("/");
+  const about = page.locator("section#about");
+  const figure = about.getByRole("img", { name: /NSGA-II/ });
   await figure.scrollIntoViewIfNeeded();
   await expect(figure).toBeVisible();
-  await expect(page.getByRole("button", { name: "Repetir animación" })).toBeVisible();
-  await expect(
-    page.getByText("Ilustración, no resultados reales.", { exact: false }),
-  ).toBeVisible();
+  await expect(page.locator("section#experience").getByRole("img")).toHaveCount(0);
+  await expect(about.getByText("NSGA-II · Ilustración")).toBeVisible();
+  const replay = about.getByRole("button", { name: "Repetir animación" });
+  await expect(replay).toBeVisible();
+  await expect(replay).toHaveText("");
+  const box = await replay.boundingBox();
+  expect(box !== null && box.width >= 24 && box.height >= 24).toBe(true);
+  // The illustration note is for screen readers only; no generation counter.
+  await expect(about.locator("figcaption.sr-only")).toContainText(
+    "Ilustración, no resultados reales.",
+  );
+  await expect(about.getByText(/Generación/)).toHaveCount(0);
+  await replay.click();
 });
 
 test("Pareto panel shows the final state and no replay with reduced motion", async ({
@@ -208,11 +265,94 @@ test("Pareto panel shows the final state and no replay with reduced motion", asy
 }) => {
   const context = await browser.newContext({ reducedMotion: "reduce", locale: "es-CL" });
   const page = await context.newPage();
-  await page.goto("/#experience");
-  await page.getByRole("img", { name: /NSGA-II/ }).scrollIntoViewIfNeeded();
+  await page.goto("/");
+  const figure = page.locator("section#about").getByRole("img", { name: /NSGA-II/ });
+  await figure.scrollIntoViewIfNeeded();
   await page.waitForTimeout(400);
-  await expect(page.getByText("Generación 50/50")).toBeVisible();
+  // Final state: the 11 front points are highlighted in ochre.
+  await expect(figure.locator('circle[fill="var(--color-ochre)"]')).toHaveCount(11);
   await expect(page.getByRole("button", { name: "Repetir animación" })).toHaveCount(0);
+  await context.close();
+});
+
+test("Email button copies the address and shows Copiado for about 2 s", async ({
+  page,
+  context,
+  browserName,
+}) => {
+  test.skip(browserName !== "chromium", "clipboard permissions are Chromium-only");
+  await context.grantPermissions(["clipboard-read", "clipboard-write"]);
+  await presetLang(page, "es");
+  await page.goto("/");
+  const contact = page.locator("section#contact");
+  // Located by attribute: its accessible name changes to "Copiado" after the click.
+  const button = contact.locator("a[data-copy-email]");
+  await expect(contact.getByRole("link", { name: "Correo" })).toHaveCount(1);
+  await expect(button).toHaveAttribute("href", "mailto:nicopt220302@gmail.com");
+  await expect(contact.getByRole("link")).toHaveText(["Correo", /LinkedIn/, /GitHub/]);
+  await button.click();
+  await expect(button).toHaveText("Copiado");
+  await expect(button.locator("[aria-live]")).toHaveCount(1);
+  expect(await page.evaluate(() => navigator.clipboard.readText())).toBe("nicopt220302@gmail.com");
+  await expect(button).toHaveText("Correo", { timeout: 4000 });
+  expect(page.url()).not.toContain("mailto");
+});
+
+test("publications: side by side on desktop, one at a time with buttons on phones", async ({
+  page,
+}, testInfo) => {
+  await presetLang(page, "es");
+  await page.goto("/");
+  const track = page.locator("[data-pub-track]");
+  await track.scrollIntoViewIfNeeded();
+  const cards = track.locator("[data-pub]");
+  await expect(cards).toHaveCount(2);
+  const rects = await cards.evaluateAll((els) =>
+    els.map((e) => {
+      const r = e.getBoundingClientRect();
+      return { top: r.top, h: r.height };
+    }),
+  );
+  const [a, b] = rects;
+  expect(a !== undefined && b !== undefined && Math.abs(a.h - b.h) < 1).toBe(true);
+  const nav = page.locator("[data-pub-nav]");
+  if (testInfo.project.name === "desktop") {
+    expect(a !== undefined && b !== undefined && Math.abs(a.top - b.top) < 1).toBe(true);
+    await expect(nav).toBeHidden();
+  } else {
+    await expect(nav).toBeVisible();
+    await expect(nav.locator("[data-pub-position]")).toHaveText("1 de 2");
+    const prev = nav.getByRole("button", { name: "Publicación anterior" });
+    const next = nav.getByRole("button", { name: "Publicación siguiente" });
+    await expect(prev).toHaveAttribute("aria-disabled", "true");
+    await next.click();
+    await expect.poll(() => track.evaluate((el) => el.scrollLeft)).toBeGreaterThan(100);
+    await expect(next).toHaveAttribute("aria-disabled", "true");
+    await expect(next).toBeFocused();
+  }
+  // Same photo frame in every post.
+  const ratios = await page
+    .locator(".gallery > div:first-child")
+    .evaluateAll((els) => els.map((e) => (e.clientWidth / e.clientHeight).toFixed(2)));
+  expect(new Set(ratios).size).toBe(1);
+});
+
+test("publication buttons jump without smooth scrolling under reduced motion", async ({
+  browser,
+}) => {
+  const context = await browser.newContext({
+    reducedMotion: "reduce",
+    locale: "es-CL",
+    viewport: { width: 375, height: 812 },
+  });
+  const page = await context.newPage();
+  await page.goto("/");
+  const track = page.locator("[data-pub-track]");
+  await track.scrollIntoViewIfNeeded();
+  await page.getByRole("button", { name: "Publicación siguiente" }).click();
+  // Without smooth scrolling the position is final right after the click.
+  const left = await track.evaluate((el) => el.scrollLeft);
+  expect(left).toBeGreaterThan(100);
   await context.close();
 });
 
@@ -242,4 +382,89 @@ test("SEO files exist", async ({ request }) => {
   expect(sitemap).not.toContain("404");
   for (const lang of ["es", "en"])
     expect((await request.get(`/og/og-${lang}.png`)).status()).toBe(200);
+});
+
+test("no horizontal page scroll on narrow phones", async ({ browser }) => {
+  for (const width of [360, 375]) {
+    const context = await browser.newContext({ viewport: { width, height: 800 }, locale: "es-CL" });
+    const page = await context.newPage();
+    for (const path of ["/", "/en/"]) {
+      await page.goto(path);
+      await page.waitForLoadState("networkidle");
+      const overflow = await page.evaluate(
+        () => document.documentElement.scrollWidth - document.documentElement.clientWidth,
+      );
+      expect(overflow, `${path} at ${width}px`).toBeLessThanOrEqual(0);
+    }
+    await context.close();
+  }
+});
+
+test("the name in the top bar links to the top of the page (404: to the home page)", async ({
+  page,
+}) => {
+  for (const [path, lang] of [
+    ["/", "es"],
+    ["/en/", "en"],
+  ] as const) {
+    await presetLang(page, lang);
+    await page.goto(path);
+    const home = page.getByTestId("home-link");
+    await expect(home).toHaveText("Nicolás Paz Tralma");
+    await expect(home).toHaveAttribute("href", "#top");
+    await page.evaluate(() =>
+      document.getElementById("education")?.scrollIntoView({ behavior: "instant" }),
+    );
+    await home.click();
+    await expect.poll(() => page.evaluate(() => window.scrollY)).toBe(0);
+  }
+  await page.goto("/esta-pagina-no-existe");
+  await expect(page.getByTestId("home-link")).toHaveAttribute("href", "/");
+});
+
+test("section titles stay visible below the sticky bar when entering by a link", async ({
+  page,
+}) => {
+  // Smooth scrolling settles after a moment, so poll until the title sits below the bar.
+  const titleBelowBar = async (id: string) => {
+    await page.waitForLoadState("networkidle");
+    await expect
+      .poll(
+        () =>
+          page.evaluate((sectionId) => {
+            const bar = document.querySelector("header")!.getBoundingClientRect();
+            const title = document.getElementById(`${sectionId}-title`)!.getBoundingClientRect();
+            return title.top >= bar.bottom && title.bottom <= window.innerHeight;
+          }, id),
+        { timeout: 4000 },
+      )
+      .toBe(true);
+    return true;
+  };
+  await presetLang(page, "es");
+  for (const path of [
+    "/#experience",
+    "/#recommendations",
+    "/en/#experience",
+    "/en/#recommendations",
+  ]) {
+    await page.goto(path);
+    expect(await titleBelowBar(path.split("#")[1]!), path).toBe(true);
+  }
+  // After switching language from a section
+  await page.goto("/#experience");
+  await page.waitForLoadState("networkidle");
+  await page.locator("[data-lang-switch]").dispatchEvent("click");
+  await expect(page).toHaveURL(/\/en\/#experience$/);
+  expect(await titleBelowBar("experience")).toBe(true);
+});
+
+test("publications counter is hidden on desktop when both posts are visible", async ({
+  page,
+}, testInfo) => {
+  test.skip(testInfo.project.name !== "desktop", "desktop layout only");
+  await presetLang(page, "es");
+  await page.goto("/");
+  await page.locator("[data-pub-track]").scrollIntoViewIfNeeded();
+  await expect(page.locator("[data-pub-position]")).toBeHidden();
 });

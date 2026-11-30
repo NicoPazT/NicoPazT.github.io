@@ -34,7 +34,6 @@ const experience = defineCollection({
       bullets: locList,
       /** Short figures shown as recorded results next to the entry. */
       results: z.array(z.object({ value: figure, label: locText }).strict()).default([]),
-      paretoPanel: z.boolean().default(false),
     })
     .strict(),
 });
@@ -110,6 +109,8 @@ const recommendations = defineCollection({
     .object({
       author: text,
       authorRole: locText,
+      /** Language the role is written in, when it is the same on both pages. */
+      authorRoleLang: z.enum(["es", "en"]).optional(),
       authorUrl: url,
       originalLang: z.enum(["es", "en"]),
       quote: locText,

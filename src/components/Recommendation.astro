@@ -18,9 +18,9 @@ const items = await getCollection("recommendations");
       <figure class="max-w-3xl">
         <blockquote
           lang={lang}
-          class="text-[1.375rem] leading-snug font-semibold text-slate-8 sm:text-[1.625rem]"
+          class="text-[1.375rem] leading-snug font-semibold text-slate-8 sm:text-[1.625rem] [&_p]:text-left [&_p]:hyphens-auto sm:[&_p]:text-justify"
         >
-          <p class="quote-marks">{data.quote[lang]}</p>
+          <p class="quote-marks -indent-[0.45em]">{data.quote[lang]}</p>
         </blockquote>
         <figcaption class="mt-6 flex flex-col gap-1 border-l border-slate-4 pl-4">
           <a
@@ -32,7 +32,9 @@ const items = await getCollection("recommendations");
             {data.author}
             <span class="sr-only"> {t("external")}</span>
           </a>
-          <span class="text-slate-6">{data.authorRole[lang]}</span>
+          <span class="text-slate-6" lang={data.authorRoleLang ?? lang}>
+            {data.authorRole[lang]}
+          </span>
           <span class="text-[0.9375rem] text-slate-6">
             {t("rec.on")}
             {translated && ` · ${t("rec.translated")}`}

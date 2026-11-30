@@ -3,6 +3,7 @@ import { getEntry } from "astro:content";
 import { type Lang, useTranslations } from "../i18n/ui";
 import Section from "./Section.astro";
 import Icon from "./Icon.astro";
+import EmailButton from "./EmailButton.astro";
 
 interface Props {
   lang: Lang;
@@ -17,10 +18,7 @@ const p = entry.data;
 <Section id="contact" title={t("section.contact")}>
   <ul class="flex flex-wrap gap-3">
     <li>
-      <a href={`mailto:${p.email}`} class="btn">
-        <Icon name="mail" />
-        {t("contact.email")}
-      </a>
+      <EmailButton lang={lang} email={p.email} />
     </li>
     <li>
       <a href={p.linkedin} class="btn" target="_blank" rel="me noopener">

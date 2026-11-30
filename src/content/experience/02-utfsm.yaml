@@ -8,7 +8,6 @@ end: "2026-01"
 location:
   es: Chile
   en: Chile
-paretoPanel: true
 results:
   - value: { es: "12.600", en: "12,600" }
     label: { es: variables, en: features }

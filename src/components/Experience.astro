@@ -3,7 +3,6 @@ import { getCollection } from "astro:content";
 import { type Lang, useTranslations } from "../i18n/ui";
 import { formatMonth, figure } from "../lib/format";
 import Section from "./Section.astro";
-import ParetoPanel from "./ParetoPanel";
 
 interface Props {
   lang: Lang;
@@ -11,25 +10,13 @@ interface Props {
 const { lang } = Astro.props;
 const t = useTranslations(lang);
 const entries = (await getCollection("experience")).sort((a, b) => a.data.order - b.data.order);
-
-const paretoLabels = {
-  title: t("pareto.title"),
-  x: t("pareto.x"),
-  y: t("pareto.y"),
-  min: t("pareto.min"),
-  front: t("pareto.front"),
-  generation: t("pareto.generation"),
-  replay: t("pareto.replay"),
-  caption: t("pareto.caption"),
-  desc: t("pareto.desc"),
-};
 ---
 
 <Section id="experience" title={t("section.experience")}>
   <ol class="relative">
     {entries.map(({ data, id }, index) => (
       <li class="grid gap-x-10 md:grid-cols-[12rem_minmax(0,1fr)]">
-        <div class="pb-2 md:pt-1 md:pb-0 md:text-right">
+        <div class="hidden md:block md:pt-1 md:text-right" aria-hidden="true">
           <p class="mono-label tabular whitespace-nowrap">
             <time datetime={data.start}>{formatMonth(data.start, lang)}</time>
             {" - "}
@@ -55,6 +42,17 @@ const paretoLabels = {
               data.end === null ? "border-ochre bg-ochre" : "border-slate-5 bg-slate-0",
             ]}
           />
+          <p class="mono-label tabular mb-1.5 md:sr-only">
+            <time datetime={data.start}>{formatMonth(data.start, lang)}</time>
+            {" - "}
+            {data.end ? (
+              <time datetime={data.end}>{formatMonth(data.end, lang)}</time>
+            ) : (
+              t("exp.present")
+            )}
+            {" · "}
+            {data.location[lang]}
+          </p>
           <h3 id={`exp-${id}`} class="text-xl font-bold sm:text-[1.375rem]">
             {data.role[lang]}
           </h3>
@@ -83,11 +81,6 @@ const paretoLabels = {
               </li>
             ))}
           </ul>
-          {data.paretoPanel && (
-            <div class="mt-8 max-w-xl">
-              <ParetoPanel client:visible labels={paretoLabels} />
-            </div>
-          )}
         </article>
       </li>
     ))}
