@@ -1,0 +1,23 @@
+---
+interface Props {
+  id: string;
+  title: string;
+  note?: string;
+}
+const { id, title, note } = Astro.props;
+---
+
+<section id={id} aria-labelledby={`${id}-title`} class="border-b border-slate-3">
+  <div class="grid-field border-b border-slate-3">
+    <div class="mx-auto flex max-w-6xl flex-wrap items-baseline gap-x-4 gap-y-1 px-4 py-7 sm:px-6">
+      <h2 id={`${id}-title`} class="text-[1.75rem] font-bold sm:text-[2rem]">
+        {title}
+      </h2>
+      {note && <p class="text-[0.9375rem] text-slate-6">{note}</p>}
+      <slot name="aside" />
+    </div>
+  </div>
+  <div class="mx-auto max-w-6xl px-4 py-12 sm:px-6 md:py-16">
+    <slot />
+  </div>
+</section>

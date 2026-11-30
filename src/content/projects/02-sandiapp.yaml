@@ -1,0 +1,35 @@
+# BORRADOR (pendiente de aprobación): descripción ES tuya; resto redactado desde LinkedIn y los repos
+order: 2
+title:
+  es: SandiApp
+  en: SandiApp
+period:
+  es: Startup universitaria · mar. 2024 - nov. 2024
+  en: University startup · Mar. 2024 - Nov. 2024
+summary:
+  es: Aplicación de seguimiento nutricional que mejora la conexión entre pacientes y nutricionistas, optimizando la atención con un asistente virtual que brinda recomendaciones personalizadas.
+  en: A nutrition tracking app that improves the connection between patients and nutritionists, streamlining care with a virtual assistant that provides personalized recommendations.
+role:
+  es: Proyecto de equipo. Mi parte fue el asistente virtual, el clasificador basado en GPT-2 (98% de precisión), el despliegue en Google Cloud, la gestión del proyecto con Scrum y el desarrollo de la página web.
+  en: Team project. My part was the virtual assistant, the GPT-2-based classifier (98% accuracy), deployment on Google Cloud, project management with Scrum, and development of the web app.
+highlights:
+  es:
+    - "App móvil en React Native con TypeScript; web en Vue 3 con Vite, Tailwind y Pinia."
+    - "API en Laravel (PHP) con PostgreSQL, MongoDB, Redis y chat en tiempo real."
+    - "Asistente virtual en FastAPI con transformers, DeepL y ChatRTX; servicios en contenedores Docker sobre Google Cloud."
+  en:
+    - "Mobile app in React Native with TypeScript; web app in Vue 3 with Vite, Tailwind and Pinia."
+    - "Laravel (PHP) API with PostgreSQL, MongoDB, Redis and real-time chat."
+    - "Virtual assistant in FastAPI with transformers, DeepL and ChatRTX; containerized services with Docker on Google Cloud."
+stack:
+  es: &s [FastAPI, GPT-2, ChatRTX, React Native, Vue 3, Laravel, PostgreSQL, Docker, Google Cloud]
+  en: *s
+links:
+  - label: { es: App móvil, en: Mobile app }
+    href: https://github.com/NicoPazT/sandi-app-frontend
+  - label: { es: Web, en: Web }
+    href: https://github.com/NicoPazT/sandi-web
+  - label: { es: Asistente virtual, en: Virtual assistant }
+    href: https://github.com/NicoPazT/sandi-app-chatwithrtx
+  - label: { es: API, en: API }
+    href: https://github.com/NicoPazT/sandi-app-api

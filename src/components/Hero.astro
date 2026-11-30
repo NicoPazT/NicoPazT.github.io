@@ -1,0 +1,73 @@
+---
+import { Picture } from "astro:assets";
+import { getEntry } from "astro:content";
+import profilePhoto from "../assets/profile.jpg";
+import { type Lang, useTranslations } from "../i18n/ui";
+import Icon from "./Icon.astro";
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+const entry = await getEntry("profile", "main");
+if (!entry) throw new Error("Missing profile entry");
+const p = entry.data;
+---
+
+<div class="grid-field border-b border-slate-3">
+  <div class="mx-auto grid max-w-6xl gap-10 px-4 pt-12 pb-14 sm:px-6 md:grid-cols-[1fr_auto] md:items-center md:gap-14 md:pt-20 md:pb-20">
+    <div class="max-w-2xl">
+      <h1 class="text-[2.5rem] leading-[1.05] font-bold tracking-[-0.025em] sm:text-6xl">
+        {p.name}
+      </h1>
+      <ul
+        class="mt-6 space-y-1.5 border-l border-ochre pl-4"
+        aria-label={lang === "es" ? "Títulos" : "Titles"}
+      >
+        {p.headline[lang].map((h) => (
+          <li class="text-lg font-semibold text-slate-8 sm:text-xl">{h}</li>
+        ))}
+      </ul>
+      <p class="measure mt-6 text-lg text-slate-7">{p.intro[lang]}</p>
+      <div class="mt-8 flex flex-wrap items-center gap-3">
+        <a
+          href={p.cv[lang]}
+          class="btn btn-primary"
+          download
+          type="application/pdf"
+          data-testid="cv-download"
+        >
+          <Icon name="download" />
+          {t("hero.cv")}
+          <span class="sr-only">({t("hero.cvNote")})</span>
+        </a>
+        <a href={p.linkedin} class="btn" rel="me noopener" target="_blank">
+          LinkedIn<span class="sr-only"> {t("external")}</span>
+          <Icon name="external" />
+        </a>
+        <a href={p.github} class="btn" rel="me noopener" target="_blank">
+          GitHub<span class="sr-only"> {t("external")}</span>
+          <Icon name="external" />
+        </a>
+        <a href={`mailto:${p.email}`} class="btn">
+          <Icon name="mail" />
+          {t("contact.email")}
+        </a>
+      </div>
+    </div>
+
+    <div class="order-first md:order-none">
+      <Picture
+        src={profilePhoto}
+        formats={["avif", "webp"]}
+        widths={[160, 240, 320, 480, 640]}
+        sizes="(min-width: 768px) 320px, 160px"
+        alt={t("hero.photoAlt")}
+        loading="eager"
+        fetchpriority="high"
+        class="size-40 rounded-md border border-slate-4 object-cover md:size-80"
+      />
+    </div>
+  </div>
+</div>

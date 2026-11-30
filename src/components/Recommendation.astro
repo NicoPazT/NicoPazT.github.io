@@ -1,0 +1,44 @@
+---
+import { getCollection } from "astro:content";
+import { type Lang, useTranslations } from "../i18n/ui";
+import Section from "./Section.astro";
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+const items = await getCollection("recommendations");
+---
+
+<Section id="recommendation" title={t("section.recommendation")}>
+  {items.map(({ data }) => {
+    const translated = data.originalLang !== lang;
+    return (
+      <figure class="max-w-3xl">
+        <blockquote
+          lang={lang}
+          class="text-[1.375rem] leading-snug font-semibold text-slate-8 sm:text-[1.625rem]"
+        >
+          <p class="quote-marks">{data.quote[lang]}</p>
+        </blockquote>
+        <figcaption class="mt-6 flex flex-col gap-1 border-l border-slate-4 pl-4">
+          <a
+            href={data.authorUrl}
+            class="font-semibold text-slate-8"
+            target="_blank"
+            rel="noopener"
+          >
+            {data.author}
+            <span class="sr-only"> {t("external")}</span>
+          </a>
+          <span class="text-slate-6">{data.authorRole[lang]}</span>
+          <span class="text-[0.9375rem] text-slate-6">
+            {t("rec.on")}
+            {translated && ` · ${t("rec.translated")}`}
+          </span>
+        </figcaption>
+      </figure>
+    );
+  })}
+</Section>

@@ -1,0 +1,152 @@
+---
+import { getCollection, getEntry } from "astro:content";
+import { getImage } from "astro:assets";
+import profilePhoto from "../assets/profile.jpg";
+import { type Lang, useTranslations } from "../i18n/ui";
+import Section from "./Section.astro";
+import Icon from "./Icon.astro";
+import Gallery, { type GalleryImage } from "./Gallery";
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+const profile = await getEntry("profile", "main");
+if (!profile) throw new Error("Missing profile entry");
+const pubs = (await getCollection("publications")).sort(
+  (a, b) => b.data.date.getTime() - a.data.date.getTime(),
+);
+const avatar = await getImage({ src: profilePhoto, width: 96, height: 96, format: "webp" });
+
+const galleryLabels = {
+  prev: t("gallery.prev"),
+  next: t("gallery.next"),
+  open: t("gallery.open"),
+  close: t("gallery.close"),
+  of: t("gallery.of"),
+  photos: t("gallery.photos"),
+  goto: t("gallery.goto"),
+};
+
+async function toGallery(photos: (typeof pubs)[number]["data"]["photos"]): Promise<GalleryImage[]> {
+  return Promise.all(
+    photos.map(async (photo) => {
+      const { width, height } = photo.src;
+      const widths = [480, 800, 1200, 1600].filter((w) => w <= width);
+      const [avif, webp, fallback] = await Promise.all([
+        getImage({ src: photo.src, widths, format: "avif" }),
+        getImage({ src: photo.src, widths, format: "webp" }),
+        getImage({ src: photo.src, width: Math.min(1200, width), format: "jpg" }),
+      ]);
+      return {
+        avifSrcset: avif.srcSet.attribute,
+        webpSrcset: webp.srcSet.attribute,
+        src: fallback.src,
+        width,
+        height,
+        alt: photo.alt[lang],
+      };
+    }),
+  );
+}
+
+const posts = await Promise.all(
+  pubs.map(async (p) => ({ ...p, images: await toGallery(p.data.photos) })),
+);
+---
+
+<Section id="publications" title={t("section.publications")} note={t("pub.intro")}>
+  <a
+    slot="aside"
+    href={profile.data.orcid}
+    class="mono-label ml-auto text-slate-7"
+    target="_blank"
+    rel="me noopener"
+  >
+    {t("pub.orcid")}
+    <span class="sr-only"> {t("external")}</span>
+  </a>
+  <div class="space-y-12">
+    {posts.map(({ data, id, images }) => (
+      <article
+        aria-labelledby={`pub-${id}`}
+        class="mx-auto max-w-[44rem] rounded-md border border-slate-3 bg-slate-1"
+      >
+        <header class="flex items-center gap-3 px-4 pt-4 sm:px-5 sm:pt-5">
+          <img
+            src={avatar.src}
+            width="48"
+            height="48"
+            alt=""
+            loading="lazy"
+            decoding="async"
+            class="size-12 rounded-sm border border-slate-4 object-cover"
+          />
+          <div class="min-w-0">
+            <p class="font-semibold text-slate-8">{profile.data.name}</p>
+            <p class="text-[0.9375rem] leading-snug text-slate-6">
+              {data.eventShort} · {data.city[lang]} ·{" "}
+              <time datetime={data.date.toISOString().slice(0, 10)}>{data.dates[lang]}</time>
+            </p>
+          </div>
+        </header>
+
+        <p class="px-4 pt-4 text-slate-7 sm:px-5">{data.post[lang]}</p>
+
+        <div class="mx-4 mt-4 border-t border-slate-3 pt-4 sm:mx-5">
+          <h3 id={`pub-${id}`} class="text-lg leading-snug font-bold" lang="en">
+            {data.title}
+          </h3>
+          <p class="mt-2 text-[0.9375rem] text-slate-6">{data.event[lang]}</p>
+          <p class="mt-1 text-[0.9375rem] text-slate-6">{data.venue[lang]}</p>
+          <p class="mt-2 text-[0.9375rem] text-slate-7">
+            <span class="sr-only">{t("pub.authors")}: </span>
+            {data.authors.map((a, i) => (
+              <>
+                {a === data.me ? <strong class="font-semibold text-ochre">{a}</strong> : a}
+                {i < data.authors.length - 1 ? ", " : ""}
+              </>
+            ))}
+          </p>
+        </div>
+
+        <div class="mt-4">
+          <Gallery client:visible images={images} labels={galleryLabels} title={data.eventShort} />
+        </div>
+
+        <footer class="flex flex-wrap items-center gap-2 border-t border-slate-3 px-4 py-3 sm:px-5">
+          <a href={`https://doi.org/${data.doi}`} class="btn btn-sm" target="_blank" rel="noopener">
+            <Icon name="doc" size={16} />
+            {t("pub.paper")}
+            <span class="sr-only">
+              {" "}
+              (DOI {data.doi}) {t("external")}
+            </span>
+          </a>
+          <button
+            type="button"
+            class="btn btn-sm"
+            data-copy={data.bibtex}
+            data-copied={t("pub.copied")}
+            data-failed={t("pub.copyFail")}
+            data-status={`status-${id}`}
+            data-fallback={`bib-${id}`}
+          >
+            <Icon name="quote" size={16} />
+            {t("pub.cite")}
+          </button>
+          <span id={`status-${id}`} role="status" class="mono-label" />
+          <span class="mono-label ml-auto hidden sm:inline">DOI {data.doi}</span>
+          <!-- prettier-ignore -->
+          <pre
+            id={`bib-${id}`}
+            hidden
+            tabindex="0"
+            class="mt-2 w-full overflow-x-auto rounded-sm border border-slate-3 bg-slate-0 p-3 font-mono text-xs text-slate-7"
+          >{data.bibtex}</pre>
+        </footer>
+      </article>
+    ))}
+  </div>
+</Section>

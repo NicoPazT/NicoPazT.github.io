@@ -1,0 +1,147 @@
+---
+import "../styles/global.css";
+import { getEntry } from "astro:content";
+import { type Lang, useTranslations, homePath } from "../i18n/ui";
+
+interface Props {
+  lang: Lang;
+  title?: string;
+  description?: string;
+  /** Path of this page in each language; null when the page has no translation URL (404). */
+  alternates?: { es: string; en: string } | null;
+  noindex?: boolean;
+  /** Only the Spanish home runs the browser-language redirect. */
+  detectLanguage?: boolean;
+}
+
+const {
+  lang,
+  title,
+  description,
+  alternates = { es: "/", en: "/en/" },
+  noindex = false,
+  detectLanguage = false,
+} = Astro.props;
+const t = useTranslations(lang);
+const site = Astro.site ?? new URL("https://nicopazt.github.io");
+const pageTitle = title ?? t("meta.title");
+const pageDescription = description ?? t("meta.description");
+const canonical = new URL(Astro.url.pathname, site).href;
+const ogImage = new URL(`/og/og-${lang}.png`, site).href;
+
+const profile = await getEntry("profile", "main");
+if (!profile) throw new Error("Missing profile entry");
+const p = profile.data;
+
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@type": "Person",
+  name: p.name,
+  givenName: "Nicolás",
+  familyName: "Paz Tralma",
+  jobTitle: p.headline[lang][0],
+  url: new URL(homePath(lang), site).href,
+  image: new URL("/og/profile.jpg", site).href,
+  email: `mailto:${p.email}`,
+  sameAs: [p.linkedin, p.github, p.orcid],
+  alumniOf: {
+    "@type": "CollegeOrUniversity",
+    name: "Universidad Técnica Federico Santa María",
+    sameAs: "https://www.usm.cl",
+  },
+  knowsLanguage: ["es", "en"],
+};
+---
+
+<!doctype html>
+<html lang={lang} dir="ltr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{pageTitle}</title>
+    <meta name="description" content={pageDescription} />
+    <link rel="canonical" href={canonical} />
+    {noindex && <meta name="robots" content="noindex" />}
+    {alternates && (
+      <>
+        <link rel="alternate" hreflang="es" href={new URL(alternates.es, site).href} />
+        <link rel="alternate" hreflang="en" href={new URL(alternates.en, site).href} />
+        <link rel="alternate" hreflang="x-default" href={new URL(alternates.es, site).href} />
+      </>
+    )}
+    <meta name="theme-color" content="#11161d" />
+    <meta name="color-scheme" content="dark" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+    <link
+      rel="preload"
+      href="/fonts/atkinson-hyperlegible-next-latin.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+
+    <meta property="og:type" content="profile" />
+    <meta property="og:site_name" content={p.name} />
+    <meta property="og:title" content={pageTitle} />
+    <meta property="og:description" content={pageDescription} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={t("meta.ogAlt")} />
+    <meta property="og:locale" content={lang === "es" ? "es_CL" : "en_US"} />
+    <meta property="og:locale:alternate" content={lang === "es" ? "en_US" : "es_CL"} />
+    <meta property="profile:first_name" content="Nicolás" />
+    <meta property="profile:last_name" content="Paz Tralma" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={pageTitle} />
+    <meta name="twitter:description" content={pageDescription} />
+    <meta name="twitter:image" content={ogImage} />
+
+    {!noindex && <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />}
+
+    {detectLanguage && <script is:inline>
+      /* eslint-disable no-var, no-empty, @typescript-eslint/no-unused-vars */
+      (function () {
+        try {
+          if (
+            /bot|crawl|spider|slurp|facebookexternalhit|lighthouse|preview/i.test(
+              navigator.userAgent,
+            )
+          )
+            return;
+          var saved = null;
+          try {
+            saved = localStorage.getItem("preferred-lang");
+          } catch (e) {}
+          if (saved) {
+            if (saved === "en") location.replace("/en/" + location.hash);
+            return;
+          }
+          var list =
+            navigator.languages && navigator.languages.length
+              ? navigator.languages
+              : [navigator.language || ""];
+          for (var i = 0; i < list.length; i++) {
+            var code = String(list[i] || "").toLowerCase();
+            if (code.indexOf("es") === 0) return;
+            if (code.indexOf("en") === 0) {
+              location.replace("/en/" + location.hash);
+              return;
+            }
+          }
+        } catch (e) {}
+      })();
+    </script>}
+  </head>
+  <body>
+    <a
+      href="#main"
+      class="sr-only z-50 rounded-sm bg-ochre px-4 py-2 font-semibold text-slate-0 focus:not-sr-only focus:fixed focus:top-3 focus:left-3"
+    >
+      {t("skip")}
+    </a>
+    <slot />
+  </body>
+</html>

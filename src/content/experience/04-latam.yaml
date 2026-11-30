@@ -1,0 +1,15 @@
+order: 4
+company: LATAM Airlines
+role:
+  es: Ingeniero de Software (práctica)
+  en: Software Engineer Intern
+start: "2023-12"
+end: "2024-01"
+location:
+  es: Chile
+  en: Chile
+bullets:
+  es:
+    - Desarrollé interfaces en Angular e integré funcionalidades con APIs REST y un backend en Flask para una aplicación interna de gestión de reclutamiento.
+  en:
+    - Developed interfaces in Angular and integrated features with REST APIs and a Flask backend for an internal recruitment management application.

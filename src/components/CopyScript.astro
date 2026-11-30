@@ -1,0 +1,30 @@
+---
+/* Shared behavior for every [data-copy] button (email and BibTeX). */
+---
+
+<script>
+  async function copyText(text: string): Promise<boolean> {
+    try {
+      await navigator.clipboard.writeText(text);
+      return true;
+    } catch {
+      return false;
+    }
+  }
+
+  document.querySelectorAll<HTMLButtonElement>("button[data-copy]").forEach((button) => {
+    button.addEventListener("click", async () => {
+      const ok = await copyText(button.dataset.copy ?? "");
+      const status = button.dataset.status ? document.getElementById(button.dataset.status) : null;
+      if (status) {
+        status.textContent = ok ? (button.dataset.copied ?? "") : (button.dataset.failed ?? "");
+        window.setTimeout(() => {
+          if (status) status.textContent = "";
+        }, 4000);
+      }
+      if (!ok && button.dataset.fallback) {
+        document.getElementById(button.dataset.fallback)?.removeAttribute("hidden");
+      }
+    });
+  });
+</script>

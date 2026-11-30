@@ -1,0 +1,10 @@
+dist
+.astro
+node_modules
+.claude
+.impeccable
+playwright-report
+test-results
+package-lock.json
+public/cv
+*.md

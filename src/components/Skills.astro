@@ -1,0 +1,35 @@
+---
+import { getCollection } from "astro:content";
+import { type Lang, useTranslations } from "../i18n/ui";
+import Section from "./Section.astro";
+import Icon from "./Icon.astro";
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+const groups = (await getCollection("skills")).sort((a, b) => a.data.order - b.data.order);
+---
+
+<Section id="skills" title={t("section.skills")} note={t("skills.note")}>
+  <dl class="border-t border-slate-3">
+    {groups.map(({ data }) => (
+      <div class="grid gap-x-10 gap-y-3 border-b border-slate-3 py-5 md:grid-cols-[16rem_minmax(0,1fr)] md:items-baseline">
+        <dt class="flex items-center gap-3 font-semibold text-slate-8">
+          <span class="flex size-8 items-center justify-center rounded-sm border border-slate-3 text-ochre">
+            <Icon name={data.icon} />
+          </span>
+          {data.group[lang]}
+        </dt>
+        <dd>
+          <ul class="flex flex-wrap gap-1.5">
+            {data.items.map((item) => (
+              <li class="chip">{item[lang]}</li>
+            ))}
+          </ul>
+        </dd>
+      </div>
+    ))}
+  </dl>
+</Section>

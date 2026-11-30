@@ -1,0 +1,28 @@
+order: 3
+company: SandiApp
+companyNote:
+  es: startup universitaria
+  en: university startup
+role:
+  es: Ingeniero en Inteligencia Artificial / Ingeniero de Software
+  en: AI / Software Engineer
+start: "2024-03"
+end: "2024-11"
+location:
+  es: Chile
+  en: Chile
+results:
+  - value: "98%"
+    label: { es: precisión del clasificador, en: classifier accuracy }
+bullets:
+  es:
+    - Implementé un asistente virtual especializado con ChatRTX, integrado en una arquitectura de microservicios y disponible mediante APIs REST dentro de la aplicación principal.
+    - Desarrollé y evalué un clasificador de preguntas basado en GPT-2, entrenado con datos etiquetados, que alcanzó un 98% de precisión.
+    - Participé en el despliegue de los servicios mediante contenedores en Google Cloud Platform.
+    # BORRADOR (pendiente de aprobación): viñeta nueva a partir de LinkedIn
+    - Lideré y facilité el trabajo con la metodología Scrum como gestor de proyecto, y participé en el desarrollo de la página web.
+  en:
+    - Implemented a specialized virtual assistant using ChatRTX, integrated into a microservices architecture and made available through REST APIs within the main application.
+    - Developed and evaluated a GPT-2-based question classifier trained on labeled data, achieving 98% accuracy.
+    - Contributed to deploying services in containers on Google Cloud Platform.
+    - Led and facilitated the Scrum process as project manager, and contributed to developing the web app.

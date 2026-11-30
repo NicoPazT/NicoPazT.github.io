@@ -1,0 +1,63 @@
+---
+import { getCollection } from "astro:content";
+import { type Lang, useTranslations } from "../i18n/ui";
+import Section from "./Section.astro";
+import Icon from "./Icon.astro";
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+const projects = (await getCollection("projects")).sort((a, b) => a.data.order - b.data.order);
+---
+
+<Section id="projects" title={t("section.projects")}>
+  <div class="divide-y divide-slate-3 border-y border-slate-3">
+    {projects.map(({ data, id }) => (
+      <article
+        aria-labelledby={`proj-${id}`}
+        class="grid gap-x-12 gap-y-5 py-10 lg:grid-cols-[minmax(0,19rem)_minmax(0,1fr)]"
+      >
+        <header>
+          <h3 id={`proj-${id}`} class="text-xl font-bold sm:text-[1.375rem]">
+            {data.title[lang]}
+          </h3>
+          {data.period && <p class="mono-label mt-2">{data.period[lang]}</p>}
+          <ul class="mt-4 flex flex-wrap gap-1.5" aria-label={t("proj.stack")}>
+            {data.stack[lang].map((s) => (
+              <li class="chip">{s}</li>
+            ))}
+          </ul>
+        </header>
+        <div class="measure">
+          <p class="text-slate-7">{data.summary[lang]}</p>
+          <ul class="mt-4 space-y-2">
+            {data.highlights[lang].map((h) => (
+              <li class="relative pl-5 text-slate-7 before:absolute before:top-[0.7em] before:left-0 before:h-px before:w-2.5 before:bg-ochre">
+                {h}
+              </li>
+            ))}
+          </ul>
+          <p class="mt-5 text-slate-7">
+            <span class="font-semibold text-slate-8">{t("proj.role")}: </span>
+            {data.role[lang]}
+          </p>
+          {data.links.length > 0 && (
+            <ul class="mt-5 flex flex-wrap gap-2" aria-label={t("proj.links")}>
+              {data.links.map((l) => (
+                <li>
+                  <a href={l.href} class="btn btn-sm" target="_blank" rel="noopener">
+                    {l.label[lang]}
+                    <span class="sr-only"> {t("external")}</span>
+                    <Icon name="external" size={15} />
+                  </a>
+                </li>
+              ))}
+            </ul>
+          )}
+        </div>
+      </article>
+    ))}
+  </div>
+</Section>

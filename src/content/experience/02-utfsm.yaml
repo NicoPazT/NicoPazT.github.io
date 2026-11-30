@@ -1,0 +1,25 @@
+order: 2
+company: Universidad Técnica Federico Santa María (UTFSM)
+role:
+  es: Investigador en Optimización y Metaheurísticas
+  en: Researcher in Optimization and Metaheuristics
+start: "2024-03"
+end: "2026-01"
+location:
+  es: Chile
+  en: Chile
+paretoPanel: true
+results:
+  - value: { es: "12.600", en: "12,600" }
+    label: { es: variables, en: features }
+  - value: "20"
+    label: { es: datasets, en: datasets }
+bullets:
+  es:
+    - Implementé y adapté algoritmos evolutivos y metaheurísticas en C/C++ para optimización multiobjetivo y selección de características mediante NSGA-II, en datasets de alta dimensionalidad de hasta 12.600 variables.
+    - Diseñé y ejecuté experimentos comparativos en veinte datasets, evaluando distintas estrategias de inicialización, reducción y mutación, y comparando los resultados con métodos del estado del arte.
+    - Evalué el desempeño predictivo de los subconjuntos mediante clasificación supervisada y validación cruzada, y la calidad del frente de Pareto mediante hipervolumen.
+  en:
+    - Implemented and adapted evolutionary algorithms and metaheuristics in C/C++ for multi-objective optimization and feature selection using NSGA-II, working with high-dimensional datasets containing up to 12,600 variables.
+    - Designed and conducted comparative experiments on twenty datasets, evaluating different initialization, reduction, and mutation strategies and comparing results with state-of-the-art methods.
+    - Evaluated the predictive performance of feature subsets using supervised classification and cross-validation, and assessed Pareto-front quality using hypervolume.

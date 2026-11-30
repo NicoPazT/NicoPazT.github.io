@@ -1,0 +1,8 @@
+- id: es
+  order: 1
+  name: { es: Español, en: Spanish }
+  level: { es: Nativo, en: Native }
+- id: en
+  order: 2
+  name: { es: Inglés, en: English }
+  level: { es: Avanzado (C1 del MCER), en: Advanced (C1 CEFR) }

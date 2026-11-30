@@ -1,0 +1,153 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-11-29T12:00:00Z",
+  "title": "Design System: Nicolás Paz Tralma",
+  "extensions": {
+    "colorMeta": {
+      "slate-0": { "role": "neutral", "displayName": "Night Ground", "canonical": "oklch(0.175 0.018 252)", "tonalRamp": ["oklch(0.175 0.018 252)", "oklch(0.205 0.02 252)", "oklch(0.24 0.022 252)", "oklch(0.3 0.022 252)", "oklch(0.4 0.02 252)", "oklch(0.6 0.018 252)", "oklch(0.76 0.015 252)", "oklch(0.88 0.01 252)", "oklch(0.96 0.006 252)"] },
+      "slate-1": { "role": "neutral", "displayName": "Raised Sheet", "canonical": "oklch(0.205 0.02 252)", "tonalRamp": ["oklch(0.175 0.018 252)", "oklch(0.205 0.02 252)", "oklch(0.24 0.022 252)", "oklch(0.3 0.022 252)", "oklch(0.4 0.02 252)", "oklch(0.6 0.018 252)", "oklch(0.76 0.015 252)", "oklch(0.88 0.01 252)", "oklch(0.96 0.006 252)"] },
+      "slate-2": { "role": "neutral", "displayName": "Pressed Sheet", "canonical": "oklch(0.24 0.022 252)", "tonalRamp": ["oklch(0.175 0.018 252)", "oklch(0.205 0.02 252)", "oklch(0.24 0.022 252)", "oklch(0.3 0.022 252)", "oklch(0.4 0.02 252)", "oklch(0.6 0.018 252)", "oklch(0.76 0.015 252)", "oklch(0.88 0.01 252)", "oklch(0.96 0.006 252)"] },
+      "slate-3": { "role": "neutral", "displayName": "Hairline", "canonical": "oklch(0.3 0.022 252)", "tonalRamp": ["oklch(0.175 0.018 252)", "oklch(0.205 0.02 252)", "oklch(0.24 0.022 252)", "oklch(0.3 0.022 252)", "oklch(0.4 0.02 252)", "oklch(0.6 0.018 252)", "oklch(0.76 0.015 252)", "oklch(0.88 0.01 252)", "oklch(0.96 0.006 252)"] },
+      "slate-4": { "role": "neutral", "displayName": "Strong Hairline", "canonical": "oklch(0.4 0.02 252)", "tonalRamp": ["oklch(0.175 0.018 252)", "oklch(0.205 0.02 252)", "oklch(0.24 0.022 252)", "oklch(0.3 0.022 252)", "oklch(0.4 0.02 252)", "oklch(0.6 0.018 252)", "oklch(0.76 0.015 252)", "oklch(0.88 0.01 252)", "oklch(0.96 0.006 252)"] },
+      "slate-5": { "role": "neutral", "displayName": "Muted Ink", "canonical": "oklch(0.6 0.018 252)", "tonalRamp": ["oklch(0.175 0.018 252)", "oklch(0.205 0.02 252)", "oklch(0.24 0.022 252)", "oklch(0.3 0.022 252)", "oklch(0.4 0.02 252)", "oklch(0.6 0.018 252)", "oklch(0.76 0.015 252)", "oklch(0.88 0.01 252)", "oklch(0.96 0.006 252)"] },
+      "slate-6": { "role": "neutral", "displayName": "Secondary Ink", "canonical": "oklch(0.76 0.015 252)", "tonalRamp": ["oklch(0.175 0.018 252)", "oklch(0.205 0.02 252)", "oklch(0.24 0.022 252)", "oklch(0.3 0.022 252)", "oklch(0.4 0.02 252)", "oklch(0.6 0.018 252)", "oklch(0.76 0.015 252)", "oklch(0.88 0.01 252)", "oklch(0.96 0.006 252)"] },
+      "slate-7": { "role": "neutral", "displayName": "Body Ink", "canonical": "oklch(0.88 0.01 252)", "tonalRamp": ["oklch(0.175 0.018 252)", "oklch(0.205 0.02 252)", "oklch(0.24 0.022 252)", "oklch(0.3 0.022 252)", "oklch(0.4 0.02 252)", "oklch(0.6 0.018 252)", "oklch(0.76 0.015 252)", "oklch(0.88 0.01 252)", "oklch(0.96 0.006 252)"] },
+      "slate-8": { "role": "neutral", "displayName": "Heading Ink", "canonical": "oklch(0.96 0.006 252)", "tonalRamp": ["oklch(0.175 0.018 252)", "oklch(0.205 0.02 252)", "oklch(0.24 0.022 252)", "oklch(0.3 0.022 252)", "oklch(0.4 0.02 252)", "oklch(0.6 0.018 252)", "oklch(0.76 0.015 252)", "oklch(0.88 0.01 252)", "oklch(0.96 0.006 252)"] },
+      "ochre": { "role": "primary", "displayName": "Recorded-Result Ochre", "canonical": "oklch(0.83 0.12 82)", "tonalRamp": ["oklch(0.15 0.03 82)", "oklch(0.27 0.06 82)", "oklch(0.4 0.08 82)", "oklch(0.53 0.1 82)", "oklch(0.66 0.11 82)", "oklch(0.83 0.12 82)", "oklch(0.9 0.08 84)", "oklch(0.95 0.04 85)"] },
+      "ochre-strong": { "role": "primary", "displayName": "Strong Ochre", "canonical": "oklch(0.88 0.13 85)", "tonalRamp": ["oklch(0.15 0.03 85)", "oklch(0.27 0.06 85)", "oklch(0.4 0.08 85)", "oklch(0.53 0.1 85)", "oklch(0.7 0.12 85)", "oklch(0.88 0.13 85)", "oklch(0.92 0.08 85)", "oklch(0.95 0.04 85)"] },
+      "ochre-wash": { "role": "primary", "displayName": "Ochre Wash", "canonical": "oklch(0.83 0.12 82 / 0.12)", "tonalRamp": ["oklch(0.83 0.12 82 / 0.04)", "oklch(0.83 0.12 82 / 0.08)", "oklch(0.83 0.12 82 / 0.12)", "oklch(0.83 0.12 82 / 0.18)", "oklch(0.83 0.12 82 / 0.25)", "oklch(0.83 0.12 82 / 0.4)", "oklch(0.83 0.12 82 / 0.6)", "oklch(0.83 0.12 82 / 0.8)"] }
+    },
+    "typographyMeta": {
+      "display": { "displayName": "Display", "purpose": "The name in the masthead only; 2.5rem on mobile, 3.75rem from 640px." },
+      "headline": { "displayName": "Headline", "purpose": "Section titles inside the graph-paper heading band; 1.75rem on mobile, 2rem from 640px." },
+      "title": { "displayName": "Title", "purpose": "Entry titles: roles, projects, degrees; 1.25rem on mobile." },
+      "body-lead": { "displayName": "Body Lead", "purpose": "Hero summary, About and Contact lead paragraphs." },
+      "body": { "displayName": "Body", "purpose": "Running text held to 68ch." },
+      "label": { "displayName": "Mono Label", "purpose": "Dates in the margin rail, locations, section notes, status, footer. Slate-6." },
+      "figure": { "displayName": "Recorded Figure", "purpose": "Tabular mono numbers in ochre for results and facts." }
+    },
+    "shadows": [
+      { "name": "menu-float", "value": "0 12px 32px -8px oklch(0.1 0.02 252 / 0.7)", "purpose": "Mobile navigation dropdown only; everything else is flat." }
+    ],
+    "motion": [
+      { "name": "state-transition", "value": "150ms ease", "purpose": "Hover and focus color transitions on links, buttons and nav. The only motion besides the Pareto panel." },
+      { "name": "ease-out-expo", "value": "cubic-bezier(0.16, 1, 0.3, 1)", "purpose": "Easing of the Pareto panel population convergence." },
+      { "name": "pareto-play", "value": "3000ms once on entering view (threshold 0.45), holds final state, Replay button", "purpose": "The single animation. Under prefers-reduced-motion: reduce the final state renders and Replay is hidden." },
+      { "name": "smooth-scroll", "value": "scroll-behavior: smooth", "purpose": "Anchor navigation, only under prefers-reduced-motion: no-preference." }
+    ],
+    "breakpoints": [
+      { "name": "sm", "value": "640px" },
+      { "name": "md", "value": "768px" },
+      { "name": "lg", "value": "1024px" },
+      { "name": "xl", "value": "1280px" },
+      { "name": "2xl", "value": "1536px" }
+    ]
+  },
+  "components": [
+    {
+      "name": "Button",
+      "kind": "button",
+      "refersTo": "button",
+      "description": "Default outlined action: LinkedIn, GitHub, email, Paper, Cite, Replay.",
+      "html": "<a class=\"ds-btn\" href=\"#\">GitHub</a>",
+      "css": ".ds-btn { display: inline-flex; align-items: center; gap: 0.5rem; min-height: 2.75rem; padding: 0.5rem 1rem; border-radius: 3px; border: 1px solid var(--color-slate-4, oklch(0.4 0.02 252)); background: transparent; color: var(--color-slate-8, oklch(0.96 0.006 252)); font-family: 'Atkinson Hyperlegible Next', ui-sans-serif, system-ui, sans-serif; font-weight: 600; font-size: 0.9375rem; text-decoration: none; transition: border-color 150ms ease, background-color 150ms ease, color 150ms ease; } .ds-btn:hover { border-color: var(--color-slate-6, oklch(0.76 0.015 252)); background-color: var(--color-slate-1, oklch(0.205 0.02 252)); } .ds-btn:focus-visible { outline: 2px solid var(--color-ochre, oklch(0.83 0.12 82)); outline-offset: 3px; }"
+    },
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Ochre fill, reserved for the CV download.",
+      "html": "<a class=\"ds-btn-primary\" href=\"#\"><svg width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 19h14\"/></svg>Descargar CV</a>",
+      "css": ".ds-btn-primary { display: inline-flex; align-items: center; gap: 0.5rem; min-height: 2.75rem; padding: 0.5rem 1rem; border-radius: 3px; border: 1px solid var(--color-ochre, oklch(0.83 0.12 82)); background-color: var(--color-ochre, oklch(0.83 0.12 82)); color: var(--color-slate-0, oklch(0.175 0.018 252)); font-family: 'Atkinson Hyperlegible Next', ui-sans-serif, system-ui, sans-serif; font-weight: 600; font-size: 0.9375rem; text-decoration: none; transition: border-color 150ms ease, background-color 150ms ease; } .ds-btn-primary:hover { background-color: var(--color-ochre-strong, oklch(0.88 0.13 85)); border-color: var(--color-ochre-strong, oklch(0.88 0.13 85)); } .ds-btn-primary:focus-visible { outline: 2px solid var(--color-ochre, oklch(0.83 0.12 82)); outline-offset: 3px; }"
+    },
+    {
+      "name": "Language Switch",
+      "kind": "button",
+      "refersTo": "button-sm",
+      "description": "Small mono button in the sticky bar: current / target language.",
+      "html": "<a class=\"ds-btn-sm\" href=\"#\"><span class=\"ds-dim\">ES</span><span class=\"ds-dim\">/</span><span>EN</span></a>",
+      "css": ".ds-btn-sm { display: inline-flex; align-items: center; gap: 0.5rem; min-height: 2.25rem; padding: 0.25rem 0.75rem; border-radius: 3px; border: 1px solid var(--color-slate-4, oklch(0.4 0.02 252)); color: var(--color-slate-8, oklch(0.96 0.006 252)); font-family: 'Atkinson Hyperlegible Mono', ui-monospace, monospace; font-weight: 600; font-size: 0.875rem; text-decoration: none; transition: border-color 150ms ease, background-color 150ms ease; } .ds-btn-sm .ds-dim { color: var(--color-slate-5, oklch(0.6 0.018 252)); } .ds-btn-sm:hover { border-color: var(--color-slate-6, oklch(0.76 0.015 252)); background-color: var(--color-slate-1, oklch(0.205 0.02 252)); } .ds-btn-sm:focus-visible { outline: 2px solid var(--color-ochre, oklch(0.83 0.12 82)); outline-offset: 3px; }"
+    },
+    {
+      "name": "Stack Chip",
+      "kind": "chip",
+      "refersTo": "chip",
+      "description": "Static mono tag for stack and skills.",
+      "html": "<ul class=\"ds-chips\"><li class=\"ds-chip\">Python</li><li class=\"ds-chip\">PostgreSQL</li><li class=\"ds-chip\">C/C++</li></ul>",
+      "css": ".ds-chips { display: flex; flex-wrap: wrap; gap: 0.375rem; list-style: none; margin: 0; padding: 0; } .ds-chip { display: inline-block; font-family: 'Atkinson Hyperlegible Mono', ui-monospace, monospace; font-size: 0.8125rem; line-height: 1.4; padding: 0.125rem 0.5rem; border: 1px solid var(--color-slate-3, oklch(0.3 0.022 252)); border-radius: 3px; color: var(--color-slate-7, oklch(0.88 0.01 252)); background-color: var(--color-slate-1, oklch(0.205 0.02 252)); }"
+    },
+    {
+      "name": "Navigation Bar",
+      "kind": "nav",
+      "refersTo": "nav-bar",
+      "description": "Sticky 56px bar: ochre mono mark, section links, hairline below.",
+      "html": "<header class=\"ds-nav\"><a class=\"ds-nav-mark\" href=\"#\"><span>NPT</span> Nicolás Paz Tralma</a><nav><a href=\"#\">Experiencia</a><a href=\"#\">Proyectos</a><a href=\"#\">Publicaciones</a><a href=\"#\">Contacto</a></nav></header>",
+      "css": ".ds-nav { display: flex; align-items: center; gap: 1rem; height: 56px; padding: 0 1.5rem; background: oklch(0.175 0.018 252 / 0.95); border-bottom: 1px solid var(--color-slate-3, oklch(0.3 0.022 252)); font-family: 'Atkinson Hyperlegible Next', ui-sans-serif, system-ui, sans-serif; } .ds-nav-mark { font-weight: 600; color: var(--color-slate-8, oklch(0.96 0.006 252)); text-decoration: none; } .ds-nav-mark span { font-family: 'Atkinson Hyperlegible Mono', ui-monospace, monospace; color: var(--color-ochre, oklch(0.83 0.12 82)); margin-right: 0.5rem; } .ds-nav nav { margin-left: auto; display: flex; gap: 0.25rem; } .ds-nav nav a { padding: 0.375rem 0.5rem; border-radius: 3px; font-size: 0.9375rem; color: var(--color-slate-6, oklch(0.76 0.015 252)); text-decoration: none; transition: color 150ms ease; } .ds-nav nav a:hover { color: var(--color-slate-8, oklch(0.96 0.006 252)); } .ds-nav a:focus-visible { outline: 2px solid var(--color-ochre, oklch(0.83 0.12 82)); outline-offset: 3px; }"
+    },
+    {
+      "name": "Section Heading Band",
+      "kind": "custom",
+      "refersTo": "headline",
+      "description": "Full-bleed graph-paper band that opens every section; the only place (with the masthead) the grid appears.",
+      "html": "<div class=\"ds-band\"><h2>Publicaciones</h2><p class=\"ds-label\">Presentadas en persona en 2025</p></div>",
+      "css": ".ds-band { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.25rem 1rem; padding: 28px 24px; background-color: var(--color-slate-0, oklch(0.175 0.018 252)); background-image: linear-gradient(to right, oklch(0.3 0.022 252 / 0.45) 1px, transparent 1px), linear-gradient(to bottom, oklch(0.3 0.022 252 / 0.45) 1px, transparent 1px); background-size: 24px 24px; background-position: -1px -1px; border-bottom: 1px solid var(--color-slate-3, oklch(0.3 0.022 252)); } .ds-band h2 { margin: 0; font-family: 'Atkinson Hyperlegible Next', ui-sans-serif, system-ui, sans-serif; font-size: 2rem; font-weight: 700; line-height: 1.15; letter-spacing: -0.01em; color: var(--color-slate-8, oklch(0.96 0.006 252)); } .ds-label { margin: 0; font-family: 'Atkinson Hyperlegible Mono', ui-monospace, monospace; font-size: 0.8125rem; letter-spacing: 0.01em; color: var(--color-slate-6, oklch(0.76 0.015 252)); }"
+    },
+    {
+      "name": "Timeline Entry",
+      "kind": "custom",
+      "refersTo": "timeline-node-current",
+      "description": "Experience entry: mono date rail, continuous 1px rule, square node (ochre when current), title, ochre recorded figures, tick bullets.",
+      "html": "<div class=\"ds-entry\"><p class=\"ds-rail\">mar 2024 - Presente</p><article class=\"ds-body\"><span class=\"ds-node\"></span><h3>Software Engineer</h3><p class=\"ds-co\">Empresa</p><ul class=\"ds-results\"><li><b>16x</b> vistas más livianas</li><li><b>~10%</b> menos errores</li></ul><ul class=\"ds-ticks\"><li>Backend en Python y PostgreSQL.</li></ul></article></div>",
+      "css": ".ds-entry { display: grid; grid-template-columns: 12rem minmax(0, 1fr); column-gap: 2.5rem; font-family: 'Atkinson Hyperlegible Next', ui-sans-serif, system-ui, sans-serif; color: var(--color-slate-7, oklch(0.88 0.01 252)); } .ds-rail { margin: 0; padding-top: 0.25rem; text-align: right; font-family: 'Atkinson Hyperlegible Mono', ui-monospace, monospace; font-size: 0.8125rem; font-variant-numeric: tabular-nums; color: var(--color-slate-6, oklch(0.76 0.015 252)); white-space: nowrap; } .ds-body { position: relative; border-left: 1px solid var(--color-slate-3, oklch(0.3 0.022 252)); padding: 0 0 3rem 2rem; } .ds-node { position: absolute; top: 0.5rem; left: -5px; width: 9px; height: 9px; border-radius: 2px; border: 1px solid var(--color-ochre, oklch(0.83 0.12 82)); background: var(--color-ochre, oklch(0.83 0.12 82)); } .ds-body h3 { margin: 0; font-size: 1.375rem; font-weight: 700; line-height: 1.15; color: var(--color-slate-8, oklch(0.96 0.006 252)); } .ds-co { margin: 0.25rem 0 0; font-weight: 600; } .ds-results { display: flex; flex-wrap: wrap; gap: 0.5rem 1.5rem; list-style: none; margin: 1rem 0 0; padding: 0; font-size: 0.9375rem; color: var(--color-slate-6, oklch(0.76 0.015 252)); } .ds-results b { font-family: 'Atkinson Hyperlegible Mono', ui-monospace, monospace; font-weight: 500; font-variant-numeric: tabular-nums; color: var(--color-ochre, oklch(0.83 0.12 82)); margin-right: 0.5rem; } .ds-ticks { list-style: none; margin: 1rem 0 0; padding: 0; max-width: 68ch; } .ds-ticks li { position: relative; padding-left: 1.25rem; } .ds-ticks li::before { content: ''; position: absolute; top: 0.7em; left: 0; width: 10px; height: 1px; background: var(--color-slate-5, oklch(0.6 0.018 252)); }"
+    },
+    {
+      "name": "Publication Post",
+      "kind": "card",
+      "refersTo": "card-post",
+      "description": "LinkedIn-style post: raised slate-1 sheet, inset paper block with title and authors (own name ochre), footer actions above a hairline.",
+      "html": "<article class=\"ds-post\"><p class=\"ds-post-meta\"><strong>Nicolás Paz Tralma</strong><br>CSCI 2025 · Las Vegas</p><div class=\"ds-inset\"><h3>Feature selection with an improved NSGA-II</h3><p>Coautor, <b>N. Paz Tralma</b>, Coautor</p></div><footer><a class=\"ds-post-btn\" href=\"#\">Paper</a><button class=\"ds-post-btn\" type=\"button\">Citar</button></footer></article>",
+      "css": ".ds-post { max-width: 44rem; border: 1px solid var(--color-slate-3, oklch(0.3 0.022 252)); border-radius: 6px; background: var(--color-slate-1, oklch(0.205 0.02 252)); font-family: 'Atkinson Hyperlegible Next', ui-sans-serif, system-ui, sans-serif; color: var(--color-slate-7, oklch(0.88 0.01 252)); } .ds-post-meta { margin: 0; padding: 1.25rem 1.25rem 0; font-size: 0.9375rem; color: var(--color-slate-6, oklch(0.76 0.015 252)); } .ds-post-meta strong { color: var(--color-slate-8, oklch(0.96 0.006 252)); } .ds-inset { margin: 1rem 1.25rem 0; padding: 1rem; border: 1px solid var(--color-slate-3, oklch(0.3 0.022 252)); border-radius: 3px; background: var(--color-slate-0, oklch(0.175 0.018 252)); } .ds-inset h3 { margin: 0; font-size: 1.125rem; font-weight: 700; line-height: 1.3; color: var(--color-slate-8, oklch(0.96 0.006 252)); } .ds-inset p { margin: 0.5rem 0 0; font-size: 0.9375rem; } .ds-inset b { font-weight: 600; color: var(--color-ochre, oklch(0.83 0.12 82)); } .ds-post footer { display: flex; gap: 0.5rem; margin-top: 1rem; padding: 0.75rem 1.25rem; border-top: 1px solid var(--color-slate-3, oklch(0.3 0.022 252)); } .ds-post-btn { display: inline-flex; align-items: center; min-height: 2.25rem; padding: 0.25rem 0.75rem; border-radius: 3px; border: 1px solid var(--color-slate-4, oklch(0.4 0.02 252)); background: transparent; color: var(--color-slate-8, oklch(0.96 0.006 252)); font: 600 0.875rem 'Atkinson Hyperlegible Next', ui-sans-serif, sans-serif; text-decoration: none; cursor: pointer; transition: border-color 150ms ease, background-color 150ms ease; } .ds-post-btn:hover { border-color: var(--color-slate-6, oklch(0.76 0.015 252)); background: var(--color-slate-2, oklch(0.24 0.022 252)); } .ds-post-btn:focus-visible { outline: 2px solid var(--color-ochre, oklch(0.83 0.12 82)); outline-offset: 3px; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Night Lab Notebook",
+    "overview": "The page is an engineer's lab notebook read at night. Every role, project and paper is a dated entry with its recorded result, so evidence reads before adjectives. The ground is a deep blue-graphite slate (never pure black), structure is drawn with one-pixel hairlines, and the only warm color on the page is an ochre ink reserved for recorded results: figures, focus, the current entry and the Pareto front.\n\nDensity is calm and editorial: a single 72rem column with generous section padding, long-form reading held to 68ch, and dates set apart in a left margin rail in a monospace face. Terminal aesthetics appear as a detail (mono dates, stack chips, the NPT mark), never as the theme. A faint graph-paper grid marks the masthead and each section's heading band, like the printed rule of a notebook page; content areas below are plain ground.\n\nThe system is dark mode only by owner decision. There is no light theme and no theme toggle. It refuses the portfolio defaults of a hero banner, skill bars, neon or glow, loud gradients, and a grid of identical cards.",
+    "keyCharacteristics": [
+      "Nine-step blue-graphite slate ramp (0 to 8) as the only neutrals.",
+      "One ochre \"recorded result\" ink, used sparingly.",
+      "Atkinson Hyperlegible Next for reading and headings; Atkinson Hyperlegible Mono only for dates, stack, labels and figures.",
+      "Graph-paper grid only in the masthead and section heading bands.",
+      "1px hairline rules, small radii (2px, 3px, 6px), flat surfaces.",
+      "Dates in a left margin rail; Experience is one continuous timeline rule with square nodes.",
+      "The Pareto figure is the only animation."
+    ],
+    "rules": [
+      { "name": "The Numbered Ramp Rule", "body": "Neutrals come only from slate 0 to 8. No other gray, no pure black, no pure white.", "section": "colors" },
+      { "name": "The Recorded Result Rule", "body": "Ochre marks a result, the present, or focus. It never decorates a surface, a heading or a section band. If it is not a figure, the current state, the author, or an action that delivers the CV, it is not ochre.", "section": "colors" },
+      { "name": "The Dark Only Rule", "body": "The world has one theme. `color-scheme: dark` is set on the root; never add a light palette or a toggle.", "section": "colors" },
+      { "name": "The Mono Is Measurement Rule", "body": "Mono is for dates, stack, figures and labels. Never set a sentence, heading or paragraph in mono.", "section": "typography" },
+      { "name": "The Tabular Figures Rule", "body": "Any number that can be compared (dates, results, counters, generation count) uses tabular numerals.", "section": "typography" },
+      { "name": "The Margin Rail Rule", "body": "Dates live in the left rail, mono, right-aligned against the timeline. They never sit inline after a title on desktop.", "section": "layout" },
+      { "name": "The Hairline Not Shadow Rule", "body": "Separate with a 1px slate-3 rule or a tonal step. Never add glows, colored shadows or blurs to cards.", "section": "elevation" },
+      { "name": "The Grid Belongs To Headings Rule", "body": "The graph-paper field marks the masthead and each section heading band, nothing else. The detector's \"decorative grid-line background\" advisory is an intentional part of this world, scoped to those bands; do not remove it and do not spread it to content areas.", "section": "shapes" }
+    ],
+    "dos": [
+      "**Do** take every neutral from the slate 0 to 8 ramp and every accent from the ochre tokens.",
+      "**Do** use ochre only for recorded results, the current state, the author's name, focus and the CV action.",
+      "**Do** draw structure with 1px slate-3 hairlines and keep radii at 2px, 3px or 6px.",
+      "**Do** put dates in the mono left margin rail with tabular numerals.",
+      "**Do** keep the graph-paper grid to the masthead and section heading bands; it is intentional there.",
+      "**Do** keep running text at 68ch and body size 1.0625rem with 1.65 line-height.",
+      "**Do** give every interactive element hover and visible focus (2px ochre outline, 3px offset) and a 44px target where it is a primary control.",
+      "**Do** show the final state of any figure under `prefers-reduced-motion`."
+    ],
+    "donts": [
+      "**Don't** add a light theme, a theme toggle, or pure black or pure white.",
+      "**Don't** animate anything other than the Pareto panel: no scroll-triggered reveals, no entrance animations; hover and focus transitions only.",
+      "**Don't** use neon, glows, loud gradients or card shadows.",
+      "**Don't** set sentences or headings in the mono face.",
+      "**Don't** use skill bars, a hero banner, or a grid of identical cards.",
+      "**Don't** write the em dash character (U+2014) anywhere, in copy or code comments; use commas, colons, parentheses or a spaced hyphen."
+    ]
+  }
+}

@@ -1,0 +1,52 @@
+date: 2025-10-27
+event:
+  es: Jornadas Chilenas de Computación 2025 (JCC 2025)
+  en: Jornadas Chilenas de Computación 2025 (JCC 2025)
+eventShort: JCC 2025
+city:
+  es: Valparaíso, Chile
+  en: Valparaíso, Chile
+dates:
+  es: 27 al 31 de octubre de 2025
+  en: October 27-31, 2025
+# BORRADOR (pendiente de aprobación): texto del post
+post:
+  es: Presenté en las Jornadas Chilenas de Computación 2025, en Valparaíso, un algoritmo evolutivo para la relocalización de contenedores con múltiples bahías. El método redujo considerablemente el tiempo de cómputo en instancias medianas y grandes, con una calidad de solución comparable a la de los métodos comparados.
+  en: At the Jornadas Chilenas de Computación 2025 in Valparaíso, I presented an evolutionary algorithm for the multi-bay container relocation problem. The method considerably reduced computation time on medium and large instances, with solution quality comparable to the benchmark methods.
+title: Container Relocation using an Evolutionary Metaheuristic Algorithm
+authors:
+  [
+    Scarleth Bazaes,
+    Bastián Wohlwend,
+    Carlos Bracamonte,
+    Carlos Saavedra,
+    Nicolás Paz,
+    María Cristina Riff,
+  ]
+me: Nicolás Paz
+venue:
+  es: IEEE, actas de la 2025 44th International Conference of the Chilean Computer Science Society (SCCC 2025) · artículo en español con resumen en inglés
+  en: IEEE, proceedings of the 2025 44th International Conference of the Chilean Computer Science Society (SCCC 2025) · paper in Spanish with an English abstract
+doi: 10.1109/SCCC67219.2025.11420569
+# BibTeX tal como lo entrega https://doi.org/ (Accept: application/x-bibtex), solo con saltos de línea
+bibtex: |-
+  @inproceedings{Bazaes_2025,
+    title={Container Relocation using an Evolutionary Metaheuristic Algorithm},
+    url={http://dx.doi.org/10.1109/SCCC67219.2025.11420569},
+    DOI={10.1109/sccc67219.2025.11420569},
+    booktitle={2025 44th International Conference of the Chilean Computer Science Society (SCCC)},
+    publisher={IEEE},
+    author={Bazaes, Scarleth and Wohlwend, Bastián and Bracamonte, Carlos and Saavedra, Carlos and Paz, Nicolás and Riff, María Cristina},
+    year={2025},
+    month=Oct,
+    pages={1–8}
+  }
+photos:
+  - src: ../../assets/conferences/jcc1.jpg
+    alt:
+      es: Nicolás junto a la diapositiva de título de su presentación sobre relocalización de contenedores en JCC 2025, Valparaíso.
+      en: Nicolás next to the title slide of his talk on container relocation at JCC 2025, Valparaíso.
+  - src: ../../assets/conferences/jcc2.jpg
+    alt:
+      es: Nicolás presentando la diapositiva de trabajo futuro en JCC 2025.
+      en: Nicolás presenting the future work slide at JCC 2025.

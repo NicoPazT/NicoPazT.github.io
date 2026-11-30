@@ -1,0 +1,25 @@
+# BORRADOR (pendiente de aprobación): textos redactados desde LinkedIn y la segunda ronda de respuestas
+order: 3
+title:
+  es: Relocalización de contenedores con un algoritmo evolutivo
+  en: Container relocation with an evolutionary algorithm
+period:
+  es: Curso Computación Evolutiva · primer semestre de 2025
+  en: Evolutionary Computation course · first semester of 2025
+summary:
+  es: Resuelve el problema de relocalización de contenedores con múltiples bahías mediante un algoritmo evolutivo. Propone una representación basada en codificación heurística, donde cada individuo es una secuencia de reglas de relocalización. La función objetivo minimiza la cantidad total de movimientos de relocalización.
+  en: Solves the multi-bay container relocation problem with an evolutionary algorithm. It proposes a representation based on heuristic encoding, where each individual is a sequence of relocation rules. The objective function minimizes the total number of relocation moves.
+role:
+  es: Fui parte del equipo que implementó la solución en C++, realicé algunos de los experimentos y presenté el trabajo en JCC 2025.
+  en: I was part of the team that implemented the solution in C++, ran some of the experiments, and presented the work at JCC 2025.
+highlights:
+  es:
+    - Redujo considerablemente el tiempo de cómputo en instancias medianas y grandes frente a los métodos comparados, manteniendo una calidad de solución comparable.
+  en:
+    - Considerably reduced computation time on medium and large instances compared with the benchmark methods, while maintaining comparable solution quality.
+stack:
+  es: [C++, Algoritmos evolutivos]
+  en: [C++, Evolutionary algorithms]
+links:
+  - label: { es: Paper (DOI), en: Paper (DOI) }
+    href: https://doi.org/10.1109/SCCC67219.2025.11420569

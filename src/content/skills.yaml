@@ -1,0 +1,55 @@
+# Solo las habilidades aprobadas en el brief (sección 4.5). No agregar otras sin aprobación.
+- id: languages
+  order: 1
+  icon: code
+  group: { es: Lenguajes, en: Programming languages }
+  items:
+    - { es: Python, en: Python }
+    - { es: C, en: C }
+    - { es: C++, en: C++ }
+    - { es: R, en: R }
+    - { es: TypeScript, en: TypeScript }
+    - { es: SQL, en: SQL }
+- id: backend
+  order: 2
+  icon: server
+  group: { es: Backend y desarrollo, en: Backend and development }
+  items:
+    - { es: FastAPI, en: FastAPI }
+    - { es: Flask, en: Flask }
+    - { es: APIs REST, en: REST APIs }
+    - { es: Microservicios, en: Microservices }
+    - { es: Angular, en: Angular }
+- id: databases
+  order: 3
+  icon: database
+  group: { es: Bases de datos, en: Databases }
+  items:
+    - { es: PostgreSQL, en: PostgreSQL }
+- id: cloud
+  order: 4
+  icon: cloud
+  group: { es: Cloud y despliegue, en: Cloud and deployment }
+  items:
+    - { es: Google Cloud Platform, en: Google Cloud Platform }
+    - { es: Docker, en: Docker }
+    - { es: Linux, en: Linux }
+- id: ai
+  order: 5
+  icon: spark
+  group: { es: IA y datos, en: AI and data }
+  items:
+    - { es: GPT-2, en: GPT-2 }
+    - { es: ChatRTX, en: ChatRTX }
+    - { es: scikit-learn, en: scikit-learn }
+    - { es: TensorFlow/Keras, en: TensorFlow/Keras }
+    - { es: Clasificación supervisada, en: Supervised classification }
+    - { es: Selección de características, en: Feature selection }
+- id: tools
+  order: 6
+  icon: tool
+  group: { es: Herramientas, en: Tools }
+  items:
+    - { es: Git/GitHub, en: Git/GitHub }
+    - { es: Claude Code, en: Claude Code }
+    - { es: MCP, en: MCP }

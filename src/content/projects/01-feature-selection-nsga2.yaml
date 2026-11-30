@@ -1,0 +1,28 @@
+# BORRADOR (pendiente de aprobación): textos redactados desde LinkedIn y el paper de CSCI 2025
+order: 1
+title:
+  es: Selección de características con un NSGA-II mejorado
+  en: Feature selection with an improved NSGA-II
+summary:
+  es: Implementación de NSGA-II para el problema de selección de características, con nuevas estrategias de inicialización basadas en la prueba no paramétrica chi-cuadrado. Combina optimización multiobjetivo y aprendizaje automático; el algoritmo está escrito en C, y Python calcula los valores chi-cuadrado y evalúa los subconjuntos con k-NN.
+  en: An implementation of NSGA-II for the feature selection problem, with new initialization strategies based on the non-parametric chi-square test. It combines multi-objective optimization and machine learning; the algorithm is written in C, and Python computes the chi-square values and evaluates feature subsets with k-NN.
+role:
+  es: Primer autor. Presenté el trabajo en CSCI'25.
+  en: First author. I presented the work at CSCI'25.
+highlights:
+  es:
+    - Dos estrategias de inicialización (chi-cuadrado e híbrida), evaluadas en seis datasets de distintos dominios, de 16 a 12.600 características.
+    - Evaluación con k-NN (k=3) y validación cruzada estratificada; mejoras de precisión, sobre todo al inicializar con el 10% de las características, sin un aumento significativo del tiempo de cómputo.
+    - Hipervolumen competitivo frente al estado del arte; con un 10% de características iniciales, las estrategias propuestas superaron a CNSGA-II en todos los casos comparados.
+  en:
+    - Two initialization strategies (chi-square and hybrid), evaluated on six datasets from different domains, from 16 to 12,600 features.
+    - Evaluation with k-NN (k=3) and stratified cross-validation; accuracy improvements, especially when initializing with 10% of the features, without a significant increase in computation time.
+    - Competitive hypervolume against the state of the art; with 10% of initial features, the proposed strategies outperformed CNSGA-II in every compared case.
+stack:
+  es: [C, Python, R, k-NN, Prueba chi-cuadrado, Hipervolumen]
+  en: [C, Python, R, k-NN, Chi-square test, Hypervolume]
+links:
+  - label: { es: Repositorio, en: Repository }
+    href: https://github.com/NicoPazT/tesis
+  - label: { es: Paper (DOI), en: Paper (DOI) }
+    href: https://doi.org/10.1007/978-3-032-28457-0_26

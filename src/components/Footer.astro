@@ -1,0 +1,21 @@
+---
+import { type Lang, useTranslations } from "../i18n/ui";
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+const year = new Date().getFullYear();
+---
+
+<footer class="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-3 px-4 py-8 sm:px-6">
+  <p class="mono-label">© {year} Nicolás Paz Tralma</p>
+  <p class="mono-label">
+    {t("footer.built")}
+    <a href="https://github.com/NicoPazT/NicoPazT.github.io" target="_blank" rel="noopener">
+      {lang === "es" ? "Código fuente" : "Source code"}
+      <span class="sr-only"> {t("external")}</span>
+    </a>
+  </p>
+</footer>

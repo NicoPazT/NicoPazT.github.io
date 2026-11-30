@@ -1,0 +1,32 @@
+---
+import { getCollection } from "astro:content";
+import { type Lang, useTranslations } from "../i18n/ui";
+import { formatMonth } from "../lib/format";
+import Section from "./Section.astro";
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+const items = (await getCollection("education")).sort((a, b) => a.data.order - b.data.order);
+---
+
+<Section id="education" title={t("section.education")}>
+  <ol class="space-y-10">
+    {items.map(({ data }) => (
+      <li class="grid gap-x-10 gap-y-1 md:grid-cols-[12rem_minmax(0,1fr)]">
+        <p class="mono-label tabular whitespace-nowrap md:pt-1 md:text-right">
+          <time datetime={data.start}>{formatMonth(data.start, lang)}</time>
+          {" - "}
+          <time datetime={data.end}>{formatMonth(data.end, lang)}</time>
+        </p>
+        <div class="measure">
+          <h3 class="text-xl font-bold">{data.degree[lang]}</h3>
+          <p class="mt-1 font-semibold text-slate-7">{data.institution}</p>
+          <p class="mt-2 text-slate-7">{data.detail[lang]}</p>
+        </div>
+      </li>
+    ))}
+  </ol>
+</Section>

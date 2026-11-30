@@ -1,0 +1,10 @@
+order: 1
+degree:
+  es: Magíster en Ciencias de la Ingeniería Informática
+  en: M.Sc. in Engineering Sciences, Computer Science
+institution: Universidad Técnica Federico Santa María
+start: "2025-03"
+end: "2026-01"
+detail:
+  es: Investigación en optimización y metaheurísticas para problemas de selección de características de alta dimensionalidad.
+  en: Research in optimization and metaheuristics for high-dimensional feature selection problems.

@@ -1,0 +1,37 @@
+# build and dependencies
+node_modules/
+dist/
+.astro/
+
+# test and audit reports
+test-results/
+playwright-report/
+lighthouse/
+*.report.html
+*.report.json
+lighthouse-*.json
+lighthouse-*.html
+
+# environment, logs, OS files
+.env
+.env.*
+*.log
+.DS_Store
+Thumbs.db
+
+# local Claude Code files (impeccable is a dev tool, see README to reinstall)
+.claude/settings.local.json
+.claude/skills/
+
+# private working notes, briefs and prompts
+docs/TEXTOS_PARA_APROBAR.md
+/*prompt*.md
+/docs/*prompt*.md
+*brief*.md
+
+# impeccable runtime dirs (config.json, surfaces/ and design.json are committed,
+# per .claude/skills/impeccable/reference/init.md)
+.impeccable/questions/
+.impeccable/mocks/
+.impeccable/review/
+.impeccable/config.local.json

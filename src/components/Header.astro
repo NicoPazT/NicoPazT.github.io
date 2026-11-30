@@ -1,0 +1,128 @@
+---
+import { type Lang, useTranslations, sectionIds, homePath, otherLang } from "../i18n/ui";
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+const target = otherLang(lang);
+const links = sectionIds.map((id) => ({
+  id,
+  label: id === "skills" ? t("nav.skills") : t(`section.${id}`),
+}));
+---
+
+<header class="sticky top-0 z-40 border-b border-slate-3 bg-slate-0">
+  <div class="mx-auto flex h-14 max-w-6xl items-center gap-4 px-4 sm:px-6">
+    <a
+      href={homePath(lang)}
+      class="shrink-0 font-semibold tracking-tight text-slate-8 no-underline"
+      aria-label={t("nav.home")}
+    >
+      <span aria-hidden="true" class="font-mono text-ochre">
+        NPT
+      </span>
+      <span class="ml-2 hidden whitespace-nowrap sm:inline xl:hidden 2xl:inline">
+        Nicolás Paz Tralma
+      </span>
+    </a>
+
+    <nav aria-label={t("nav.label")} class="ml-auto hidden xl:block">
+      <ul class="flex items-center gap-1 text-[0.9375rem]">
+        {links.map((l) => (
+          <li>
+            <a
+              href={`#${l.id}`}
+              class="rounded-sm px-2 py-1.5 whitespace-nowrap text-slate-6 no-underline transition-colors hover:text-slate-8"
+            >
+              {l.label}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </nav>
+
+    <details class="nav-menu relative ml-auto xl:hidden">
+      <summary class="flex min-h-11 cursor-pointer list-none items-center gap-2 rounded-sm border border-slate-3 px-3 text-sm font-semibold text-slate-7">
+        {t("nav.menu")}
+        <svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true" class="chev">
+          <path d="M2 4.5 6 8.5 10 4.5" fill="none" stroke="currentColor" stroke-width="1.5" />
+        </svg>
+      </summary>
+      <nav aria-label={t("nav.label")}>
+        <ul class="absolute right-0 mt-2 w-60 rounded-md border border-slate-3 bg-slate-1 py-2 shadow-[0_12px_32px_-8px_oklch(0.1_0.02_252/0.7)]">
+          {links.map((l) => (
+            <li>
+              <a
+                href={`#${l.id}`}
+                class="block px-4 py-2.5 text-slate-7 no-underline hover:bg-slate-2 hover:text-slate-8"
+              >
+                {l.label}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </nav>
+    </details>
+
+    <a
+      href={homePath(target)}
+      hreflang={target}
+      lang={target}
+      data-lang-switch={target}
+      class="btn btn-sm shrink-0 font-mono"
+      aria-label={t("lang.switch")}
+    >
+      <span aria-hidden="true" class="text-slate-5">
+        {lang.toUpperCase()}
+      </span>
+      <span aria-hidden="true" class="text-slate-5">
+        /
+      </span>
+      <span aria-hidden="true">{t("lang.switchShort")}</span>
+    </a>
+  </div>
+</header>
+
+<style>
+  .nav-menu[open] .chev {
+    transform: rotate(180deg);
+  }
+  .nav-menu summary::-webkit-details-marker {
+    display: none;
+  }
+</style>
+
+<script>
+  // Close the mobile menu after choosing a section.
+  document.querySelectorAll<HTMLDetailsElement>(".nav-menu").forEach((menu) => {
+    menu.addEventListener("click", (event) => {
+      if ((event.target as HTMLElement).closest("a")) menu.open = false;
+    });
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "Escape" && menu.open) {
+        menu.open = false;
+        menu.querySelector("summary")?.focus();
+      }
+    });
+  });
+
+  // The ES/EN switch stores the preference and keeps the section in view.
+  document.querySelectorAll<HTMLAnchorElement>("[data-lang-switch]").forEach((link) => {
+    link.addEventListener("click", () => {
+      try {
+        localStorage.setItem("preferred-lang", link.dataset.langSwitch ?? "es");
+      } catch {
+        /* storage blocked: the link still works */
+      }
+      const sections = Array.from(document.querySelectorAll<HTMLElement>("main section[id]"));
+      let current = "";
+      for (const section of sections) {
+        if (section.getBoundingClientRect().top <= 160) current = section.id;
+      }
+      const base = link.getAttribute("href")?.split("#")[0] ?? "/";
+      link.setAttribute("href", current ? `${base}#${current}` : base);
+    });
+  });
+</script>

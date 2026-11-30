@@ -1,0 +1,70 @@
+---
+import { getEntry } from "astro:content";
+import { type Lang, useTranslations } from "../i18n/ui";
+import Section from "./Section.astro";
+import Icon from "./Icon.astro";
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+const entry = await getEntry("profile", "main");
+if (!entry) throw new Error("Missing profile entry");
+const p = entry.data;
+const strip = (url: string) => url.replace(/^https?:\/\/(www\.)?/, "");
+---
+
+<Section id="contact" title={t("section.contact")}>
+  <p class="measure text-lg text-slate-7">{t("contact.lead")}</p>
+  <dl class="mt-8 max-w-3xl border-t border-slate-3">
+    <div class="grid items-center gap-x-6 gap-y-2 border-b border-slate-3 py-4 sm:grid-cols-[8rem_minmax(0,1fr)_auto]">
+      <dt class="mono-label">{t("contact.email")}</dt>
+      <dd class="min-w-0 text-lg font-semibold [overflow-wrap:anywhere] text-slate-8">
+        <a href={`mailto:${p.email}`}>{p.email}</a>
+      </dd>
+      <dd class="flex items-center gap-3">
+        <button
+          type="button"
+          class="btn btn-sm"
+          data-copy={p.email}
+          data-copied={t("contact.copied")}
+          data-failed={t("pub.copyFail")}
+          data-status="status-email"
+        >
+          <Icon name="copy" size={16} />
+          {t("contact.copy")}
+        </button>
+        <span id="status-email" role="status" class="mono-label"></span>
+      </dd>
+    </div>
+    <div class="grid items-center gap-x-6 gap-y-2 border-b border-slate-3 py-4 sm:grid-cols-[8rem_minmax(0,1fr)]">
+      <dt class="mono-label">LinkedIn</dt>
+      <dd class="min-w-0 text-lg font-semibold [overflow-wrap:anywhere] text-slate-8">
+        <a href={p.linkedin} target="_blank" rel="me noopener">
+          {strip(p.linkedin)}
+          <span class="sr-only"> {t("external")}</span>
+        </a>
+      </dd>
+    </div>
+    <div class="grid items-center gap-x-6 gap-y-2 border-b border-slate-3 py-4 sm:grid-cols-[8rem_minmax(0,1fr)]">
+      <dt class="mono-label">GitHub</dt>
+      <dd class="min-w-0 text-lg font-semibold [overflow-wrap:anywhere] text-slate-8">
+        <a href={p.github} target="_blank" rel="me noopener">
+          {strip(p.github)}
+          <span class="sr-only"> {t("external")}</span>
+        </a>
+      </dd>
+    </div>
+    <div class="grid items-center gap-x-6 gap-y-2 border-b border-slate-3 py-4 sm:grid-cols-[8rem_minmax(0,1fr)]">
+      <dt class="mono-label">{t("contact.cv")}</dt>
+      <dd>
+        <a href={p.cv[lang]} class="btn btn-primary btn-sm" download type="application/pdf">
+          <Icon name="download" size={16} />
+          {t("hero.cv")}
+          <span class="sr-only">({t("hero.cvNote")})</span>
+        </a>
+      </dd>
+    </div>
+  </dl>
+</Section>
