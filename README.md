@@ -141,7 +141,7 @@ Los pull requests corren las mismas pruebas, pero no publican.
 
 ## Imágenes Open Graph
 
-`public/og/og-es.png`, `og-en.png` y `profile.jpg` se generan con `python -I scripts/make-og.py` (requiere Pillow). Vuelve a ejecutarlo si cambian el nombre, los titulares o la foto.
+`public/og/og-es.png`, `og-en.png` y `profile.jpg` se generan con `python -I scripts/make-og.py` (requiere Pillow y haber corrido `npm install`, porque la línea de la URL usa Chivo Mono 400 desde `node_modules/@fontsource/chivo-mono`). Vuelve a ejecutarlo si cambian el nombre, los titulares o la foto.
 
 ## Reinstalar impeccable (herramienta de diseño)
 

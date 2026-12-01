@@ -2,12 +2,15 @@
 
 Run from the project root: python -I scripts/make-og.py
 Output: public/og/og-es.png, public/og/og-en.png and public/og/profile.jpg.
-Provenance: drawn with Pillow from the project's own fonts and profile photo.
+Provenance: drawn with Pillow from the project's own fonts (public/fonts/ and the
+@fontsource/chivo-mono dependency, so run npm install first) and profile photo.
 """
 from PIL import Image, ImageDraw, ImageFont
 
 SANS = "public/fonts/atkinson-hyperlegible-next-latin.woff2"
-MONO = "public/fonts/atkinson-hyperlegible-mono-latin.woff2"
+# Chivo Mono 400, the same face and weight as the dates on the site (the .woff;
+# Pillow reads it as "Chivo Mono Regular").
+MONO = "node_modules/@fontsource/chivo-mono/files/chivo-mono-latin-400-normal.woff"
 BG = (20, 26, 34)
 GRID = (36, 45, 56)
 TEXT = (238, 241, 245)
@@ -48,6 +51,6 @@ for lang, lines in HEAD.items():
     d.line([(80, 250), (80, 250 + 3 * 46 - 10)], fill=OCHRE, width=3)
     for i, line in enumerate(lines):
         d.text((100, 250 + i * 46), line, font=font(SANS, 30 if i < 2 else 25, 600), fill=TEXT if i < 2 else MUTED)
-    d.text((80, 480), "nicopazt.github.io", font=font(MONO, 26, 500), fill=OCHRE)
+    d.text((80, 480), "nicopazt.github.io", font=font(MONO, 26, 400), fill=OCHRE)
     im.save(f"public/og/og-{lang}.png", optimize=True)
     print("wrote", lang)
