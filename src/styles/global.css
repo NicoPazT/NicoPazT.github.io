@@ -164,6 +164,16 @@
     font-variant-numeric: tabular-nums;
   }
 
+  /*
+   * One part of a "part · part · part" line (event, city, dates; type, period).
+   * Each part wraps as a unit and keeps its "·" at the end of the line before the
+   * next part; a part wider than the line can still wrap inside (max-width).
+   */
+  .line-part {
+    display: inline-block;
+    max-width: 100%;
+  }
+
   .btn {
     display: inline-flex;
     align-items: center;

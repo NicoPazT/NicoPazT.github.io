@@ -9,6 +9,8 @@ interface Props {
 }
 const { lang } = Astro.props;
 const t = useTranslations(lang);
+// No-break space: the "·" stays at the end of the part before it.
+const SEP = String.fromCharCode(0xa0) + "·";
 const projects = (await getCollection("projects")).sort((a, b) => a.data.order - b.data.order);
 ---
 
@@ -25,7 +27,15 @@ const projects = (await getCollection("projects")).sort((a, b) => a.data.order -
           </h3>
           {data.period && (
             <p class="mono-label tabular mt-2" data-testid="project-period">
-              {data.period[lang]}
+              {data.period[lang].split(" · ").map((part, i, parts) => (
+                <>
+                  <span class="line-part">
+                    {part}
+                    {i < parts.length - 1 && SEP}
+                  </span>
+                  {i < parts.length - 1 && " "}
+                </>
+              ))}
             </p>
           )}
           <ul class="mt-4 flex flex-wrap gap-1.5" aria-label={t("proj.stack")}>

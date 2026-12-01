@@ -54,6 +54,8 @@ async function toGallery(photos: (typeof pubs)[number]["data"]["photos"]): Promi
 const posts = await Promise.all(
   pubs.map(async (p) => ({ ...p, images: await toGallery(p.data.photos) })),
 );
+// No-break space: the "·" stays at the end of the part before it.
+const SEP = String.fromCharCode(0xa0) + "·";
 ---
 
 <Section id="publications" title={t("section.publications")} note={t("pub.intro")}>
@@ -91,8 +93,17 @@ const posts = await Promise.all(
           <div class="min-w-0">
             <p class="font-semibold text-slate-8">{profile.data.name}</p>
             <p class="mono-label tabular" data-testid="pub-event">
-              {data.eventShort} · {data.city[lang]} ·{" "}
-              <time datetime={data.date.toISOString().slice(0, 10)}>{data.dates[lang]}</time>
+              <span class="line-part">
+                {data.eventShort}
+                {SEP}
+              </span>{" "}
+              <span class="line-part">
+                {data.city[lang]}
+                {SEP}
+              </span>{" "}
+              <span class="line-part">
+                <time datetime={data.date.toISOString().slice(0, 10)}>{data.dates[lang]}</time>
+              </span>
             </p>
           </div>
         </header>

@@ -559,3 +559,67 @@ test("smooth scrolling is off with reduced motion, in CSS and in the JS scrolls"
   expect(await track.evaluate((el) => el.getBoundingClientRect().top)).toBeGreaterThanOrEqual(0);
   await context.close();
 });
+
+test("at 360 px no part of a '·' line breaks inside and no row starts with '·'", async ({
+  browser,
+}) => {
+  const context = await browser.newContext({ viewport: { width: 360, height: 800 } });
+  const page = await context.newPage();
+  for (const path of ["/", "/en/"]) {
+    await page.goto(path);
+    await page.evaluate(() => document.fonts.ready);
+    const r = await page.evaluate(() => {
+      const lines = [
+        ...document.querySelectorAll('[data-testid="pub-event"], [data-testid="project-period"]'),
+      ];
+      const broken: string[] = [];
+      const badRows: string[] = [];
+      for (const line of lines) {
+        // Group the characters by rendered row and look at how each row starts.
+        const rows = new Map<number, string>();
+        const walker = document.createTreeWalker(line, NodeFilter.SHOW_TEXT);
+        while (walker.nextNode()) {
+          const node = walker.currentNode as Text;
+          for (let i = 0; i < node.length; i++) {
+            const range = document.createRange();
+            range.setStart(node, i);
+            range.setEnd(node, i + 1);
+            const rect = range.getClientRects()[0];
+            if (!rect) continue;
+            const top = [...rows.keys()].find((t) => Math.abs(t - rect.top) < 4) ?? rect.top;
+            rows.set(top, (rows.get(top) ?? "") + node.data[i]);
+          }
+        }
+        const norm = (t: string) => t.replace(/\s+/g, " ").trim();
+        const rendered = [...rows.values()].map(norm);
+        for (const row of rendered) if (row.startsWith("·")) badRows.push(row);
+        // Each part (text between separators) must sit whole on one rendered row.
+        for (const part of norm(line.textContent!).split(/\s*·\s*/)) {
+          if (!rendered.some((row) => row.includes(part))) broken.push(part);
+        }
+      }
+      // A part longer than the line still wraps inside instead of overflowing.
+      const part = document.querySelector('[data-testid="pub-event"] .line-part');
+      let longWraps = false;
+      if (part?.firstChild) {
+        const card = part.closest("article")!.getBoundingClientRect();
+        part.firstChild.textContent = "Very long conference name ".repeat(4);
+        const long = part.getBoundingClientRect();
+        longWraps = long.height > 20 && long.right <= card.right + 0.5;
+      }
+      return {
+        count: lines.length,
+        broken,
+        badRows,
+        longWraps,
+        overflow: document.documentElement.scrollWidth - document.documentElement.clientWidth,
+      };
+    });
+    expect(r.count, path).toBe(5);
+    expect(r.broken, path).toEqual([]);
+    expect(r.badRows, path).toEqual([]);
+    expect(r.longWraps, path).toBe(true);
+    expect(r.overflow, path).toBe(0);
+  }
+  await context.close();
+});
