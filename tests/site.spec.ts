@@ -493,3 +493,57 @@ test("project context lines use Chivo Mono like the Experience date line", async
     expect(r.loaded, path).toBe(true);
   }
 });
+
+test("smooth scrolling is off with reduced motion, in CSS and in the JS scrolls", async ({
+  browser,
+}) => {
+  const settle = (page: import("@playwright/test").Page) => page.waitForTimeout(700);
+
+  // Sanity check: without the preference the page does scroll smoothly.
+  const normal = await browser.newContext({ reducedMotion: "no-preference", locale: "es-CL" });
+  const n = await normal.newPage();
+  await n.goto("/");
+  expect(await n.evaluate(() => getComputedStyle(document.documentElement).scrollBehavior)).toBe(
+    "smooth",
+  );
+  await normal.close();
+
+  const context = await browser.newContext({
+    reducedMotion: "reduce",
+    locale: "es-CL",
+    viewport: { width: 375, height: 812 },
+  });
+  const page = await context.newPage();
+  await page.goto("/");
+
+  // CSS: no element on the page scrolls smoothly.
+  const smooth = await page.evaluate(
+    () =>
+      [document.documentElement, ...document.querySelectorAll("body *")].filter(
+        (e) => getComputedStyle(e).scrollBehavior === "smooth",
+      ).length,
+  );
+  expect(smooth).toBe(0);
+
+  // Anchor link: the name in the bar jumps to the top at once.
+  await page.evaluate(() => window.scrollTo(0, 3000));
+  await page.getByTestId("home-link").click();
+  expect(await page.evaluate(() => window.scrollY)).toBe(0);
+
+  // JS: the publications "next" button also brings the lane back into view
+  // (scrollBy + scrollIntoView); both must land at once.
+  const track = page.locator("[data-pub-track]");
+  await page.evaluate(() => {
+    const t = document.querySelector("[data-pub-track]")!;
+    window.scrollTo(0, window.scrollY + t.getBoundingClientRect().top + 300);
+  });
+  expect(await track.evaluate((el) => el.getBoundingClientRect().top)).toBeLessThan(0);
+  await page.getByRole("button", { name: "Publicación siguiente" }).click();
+  const now = await track.evaluate((el) => [el.scrollLeft, window.scrollY]);
+  await settle(page);
+  const later = await track.evaluate((el) => [el.scrollLeft, window.scrollY]);
+  expect(now[0]).toBeGreaterThan(100);
+  expect(now).toEqual(later);
+  expect(await track.evaluate((el) => el.getBoundingClientRect().top)).toBeGreaterThanOrEqual(0);
+  await context.close();
+});
