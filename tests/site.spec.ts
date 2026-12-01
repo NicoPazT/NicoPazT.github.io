@@ -468,3 +468,28 @@ test("publications counter is hidden on desktop when both posts are visible", as
   await page.locator("[data-pub-track]").scrollIntoViewIfNeeded();
   await expect(page.locator("[data-pub-position]")).toBeHidden();
 });
+
+test("project context lines use Chivo Mono like the Experience date line", async ({ page }) => {
+  for (const path of ["/", "/en/"]) {
+    await page.goto(path);
+    await page.evaluate(() => document.fonts.ready);
+    const r = await page.evaluate(() => {
+      const pick = (e: Element) => {
+        const c = getComputedStyle(e);
+        return [c.fontFamily, c.fontWeight, c.fontSize, c.color].join("|");
+      };
+      const exp = document.querySelector("#experience .mono-label.tabular")!;
+      const lines = [...document.querySelectorAll('[data-testid="project-period"]')];
+      return {
+        count: lines.length,
+        exp: pick(exp),
+        lines: lines.map(pick),
+        loaded: document.fonts.check('400 13px "Chivo Mono"'),
+      };
+    });
+    expect(r.count, path).toBe(3);
+    expect(r.exp, path).toMatch(/^"Chivo Mono"/);
+    for (const l of r.lines) expect(l, path).toBe(r.exp);
+    expect(r.loaded, path).toBe(true);
+  }
+});

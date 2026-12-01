@@ -23,7 +23,11 @@ const projects = (await getCollection("projects")).sort((a, b) => a.data.order -
           <h3 id={`proj-${id}`} class="text-xl font-bold sm:text-[1.375rem]">
             {data.title[lang]}
           </h3>
-          {data.period && <p class="mono-label mt-2">{data.period[lang]}</p>}
+          {data.period && (
+            <p class="mono-label tabular mt-2" data-testid="project-period">
+              {data.period[lang]}
+            </p>
+          )}
           <ul class="mt-4 flex flex-wrap gap-1.5" aria-label={t("proj.stack")}>
             {data.stack[lang].map((s) => (
               <li class="chip">{s}</li>
