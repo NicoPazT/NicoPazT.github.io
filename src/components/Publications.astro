@@ -90,7 +90,7 @@ const posts = await Promise.all(
           />
           <div class="min-w-0">
             <p class="font-semibold text-slate-8">{profile.data.name}</p>
-            <p class="text-[0.9375rem] leading-snug text-slate-6">
+            <p class="mono-label tabular" data-testid="pub-event">
               {data.eventShort} · {data.city[lang]} ·{" "}
               <time datetime={data.date.toISOString().slice(0, 10)}>{data.dates[lang]}</time>
             </p>

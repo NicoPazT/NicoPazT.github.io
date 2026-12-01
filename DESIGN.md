@@ -170,7 +170,7 @@ A cool, low-chroma graphite ramp at hue 252 with a single warm ochre accent at h
 
 **Display Font:** Atkinson Hyperlegible Next (with ui-sans-serif, system-ui, sans-serif), self-hosted variable woff2, weights 200 to 800, latin and latin-ext subsets in `public/fonts/`.
 **Body Font:** Atkinson Hyperlegible Next.
-**Label/Mono Font:** Chivo Mono (with ui-monospace, Cascadia Mono, monospace), weights 400 and 500, latin subset only, self-hosted from the `@fontsource/chivo-mono` package (bundled into `/_astro/`, nothing loaded from Google Fonts). It is the only monospace on the site: Experience and Education dates and locations, the Projects context line under each title (type and period, same style as the Experience date line), section notes, labels and status messages, the footer, chips (stack and skills), Experience result figures, the ES / EN switch (500), the Pareto panel header and annotations, the gallery and publications counters, the 404 numerals and the BibTeX fallback block. The Open Graph images draw their URL line with the same Chivo Mono 400 (`scripts/make-og.py` reads it from `node_modules/@fontsource/chivo-mono`).
+**Label/Mono Font:** Chivo Mono (with ui-monospace, Cascadia Mono, monospace), weights 400 and 500, latin subset only, self-hosted from the `@fontsource/chivo-mono` package (bundled into `/_astro/`, nothing loaded from Google Fonts). It is the only monospace on the site: Experience and Education dates and locations, the Projects context line under each title (type and period, same style as the Experience date line), the event line of each publication post (event, city and dates, same style), section notes, labels and status messages, the footer, chips (stack and skills), Experience result figures, the ES / EN switch (500), the Pareto panel header and annotations, the gallery and publications counters, the 404 numerals and the BibTeX fallback block. The Open Graph images draw their URL line with the same Chivo Mono 400 (`scripts/make-og.py` reads it from `node_modules/@fontsource/chivo-mono`).
 
 **Character:** A legibility-first humanist sans carries every sentence and heading; a crisp grotesque mono appears only where a notebook would write a measurement: dates, stack, figures, counters, labels.
 
@@ -236,7 +236,7 @@ Quiet, instrument-like, outlined by default.
 - **State:** static; chips list stack and skills, they are not filters.
 
 ### Cards / Containers
-- **Publication post:** LinkedIn-style. 6px radius, slate-1 sheet, slate-3 border; header with 48px avatar, name and event line; the post text; one "Publicado en" / "Published by" line in slate-6; the photo carousel pinned to the bottom so posts share a height; and a footer row with "Paper" and "Citar" above a hairline. The paper title is a screen-reader-only heading; no visible title, author list or DOI text.
+- **Publication post:** LinkedIn-style. 6px radius, slate-1 sheet, slate-3 border; header with 48px avatar, name and event line (mono label, the same style as the Experience date line); the post text; one "Publicado en" / "Published by" line in slate-6; the photo carousel pinned to the bottom so posts share a height; and a footer row with "Paper" and "Citar" above a hairline. The paper title is a screen-reader-only heading; no visible title, author list or DOI text.
 - **Shadow Strategy:** none (see Elevation & Depth).
 - **Projects:** not cards. Entries are rows separated by hairlines (`divide-y` in slate-3) with 40px vertical padding.
 

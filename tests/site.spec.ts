@@ -469,7 +469,9 @@ test("publications counter is hidden on desktop when both posts are visible", as
   await expect(page.locator("[data-pub-position]")).toBeHidden();
 });
 
-test("project context lines use Chivo Mono like the Experience date line", async ({ page }) => {
+test("project and publication event lines use Chivo Mono like the Experience date line", async ({
+  page,
+}) => {
   for (const path of ["/", "/en/"]) {
     await page.goto(path);
     await page.evaluate(() => document.fonts.ready);
@@ -480,8 +482,14 @@ test("project context lines use Chivo Mono like the Experience date line", async
       };
       const exp = document.querySelector("#experience .mono-label.tabular")!;
       const lines = [...document.querySelectorAll('[data-testid="project-period"]')];
+      const events = [...document.querySelectorAll('[data-testid="pub-event"]')];
+      const times = events.map((e) => e.querySelector("time")).filter((e) => e !== null);
       return {
         count: lines.length,
+        events: events.length,
+        times: times.length,
+        eventLines: [...events, ...times].map(pick),
+        eventClasses: events.map((e) => e.className),
         exp: pick(exp),
         lines: lines.map(pick),
         loaded: document.fonts.check('400 13px "Chivo Mono"'),
@@ -490,6 +498,10 @@ test("project context lines use Chivo Mono like the Experience date line", async
     expect(r.count, path).toBe(3);
     expect(r.exp, path).toMatch(/^"Chivo Mono"/);
     for (const l of r.lines) expect(l, path).toBe(r.exp);
+    expect(r.events, path).toBe(2);
+    expect(r.times, path).toBe(2);
+    for (const l of r.eventLines) expect(l, path).toBe(r.exp);
+    for (const c of r.eventClasses) expect(c, path).toBe("mono-label tabular");
     expect(r.loaded, path).toBe(true);
   }
 });
